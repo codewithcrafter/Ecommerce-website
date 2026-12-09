@@ -1,0 +1,25 @@
+/* Fixed Dark Creative Theme */
+:root,
+[data-theme="dark-creative"] {
+  --bg-page: #070b14;
+  --bg-surface: #0c1422;
+  --bg-card: #111d30;
+  --bg-tint: #172a43;
+  --bg-tint-strong: #24466d;
+  --text-primary: #f7f9fd;
+  --text-secondary: #bec7d4;
+  --text-muted: #91a0b4;
+  --accent: #168bff;
+  --accent-hover: #59b4ff;
+  --accent-contrast: #04101f;
+  --accent-soft: rgba(0, 157, 255, 0.15);
+  --accent-glow: rgba(0, 145, 255, 0.34);
+  --accent-gradient: linear-gradient(115deg, #00c2ff 0%, #168bff 52%, #315eff 100%);
+  --accent-gradient-soft: linear-gradient(125deg, rgba(0, 174, 255, 0.16), rgba(22, 139, 255, 0.13) 55%, rgba(49, 94, 255, 0.1));
+  --border-subtle: #1e3857;
+  --border-strong: #2c5888;
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.38);
+  --hero-overlay: linear-gradient(105deg, rgba(4, 12, 24, 0.76) 0%, rgba(4, 16, 32, 0.53) 52%, rgba(5, 25, 46, 0.38) 100%);
+}
