@@ -25,7 +25,7 @@
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .mobile-toggle {
     display: inline-flex;
   }
@@ -41,18 +41,33 @@
     background-color: var(--bg-page);
     flex-direction: column;
     align-items: stretch;
-    padding: 1.5rem;
+    padding: clamp(1rem, 4vw, 1.5rem);
     gap: 0.4rem;
     overflow-y: auto;
     overscroll-behavior: contain;
     transform: translateX(100%);
-    transition: transform 0.28s ease;
+    visibility: hidden;
+    transition: transform 0.28s ease, visibility 0s linear 0.28s;
     z-index: 1;
     border-top: 1px solid var(--border-subtle);
   }
 
   .nav-menu.open {
     transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.28s ease, visibility 0s;
+  }
+
+  .nav-menu .nav-item {
+    width: 100%;
+  }
+
+  .nav-menu .nav-link {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
   }
 
   .nav-dropdown {
@@ -67,14 +82,29 @@
     margin-top: 0.4rem;
   }
 
+  .nav-dropdown > div:first-child {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
   .nav-item.has-dropdown.open .nav-dropdown {
     display: block;
   }
 
   .dropdown-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .dropdown-link {
+    min-height: 44px;
+  }
+
+  .dropdown-link span {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 960px) {
 
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -99,10 +129,15 @@
 @media (max-width: 680px) {
   .container {
     width: min(1240px, calc(100% - 2rem));
+    max-width: 100%;
+  }
+
+  .dropdown-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-content {
@@ -118,8 +153,36 @@
     font-size: 1rem;
   }
 
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 2.4rem);
+    overflow-wrap: anywhere;
+  }
+
   .hero-booking-card {
     padding: 1.35rem;
+  }
+
+  .navbar {
+    gap: 0.75rem;
+  }
+
+  .brand-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-toggle {
+    flex: 0 0 42px;
+  }
+
+  .top-contact-links {
+    max-width: 100%;
+  }
+
+  .top-contact-links > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .hero-cta-group {
@@ -129,6 +192,10 @@
 
   .hero-cta-group .btn {
     flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .section-head {
@@ -142,7 +209,7 @@
   }
 
   .popup-modal-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .popup-creative-panel {
@@ -157,18 +224,37 @@
     padding: 3.75rem 0;
   }
 
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
   .grid-3,
   .grid-2,
   .grid-4,
   .process-grid,
   .form-grid,
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid-3 > *,
+  .grid-2 > *,
+  .grid-4 > *,
+  .process-grid > *,
+  .form-grid > *,
+  .footer-grid > * {
+    min-width: 0;
   }
 
   .hero-metrics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.65rem;
+  }
+
+  .metric-item {
+    min-width: 0;
   }
 
   .metric-item strong {

@@ -9,6 +9,18 @@
   if (!D || !UI) return;
   const esc = UI.esc;
 
+  function responsiveImage(src, prioritize, columns) {
+    const image = esc(src);
+    const sizes = columns === 4
+      ? '(max-width: 680px) calc(100vw - 2rem), (max-width: 1100px) calc((100vw - 4rem) / 2), (max-width: 1240px) calc((100vw - 7rem) / 4), 292px'
+      : '(max-width: 680px) calc(100vw - 2rem), (max-width: 960px) calc((100vw - 4.25rem) / 2), (max-width: 1240px) calc((100vw - 6rem) / 3), 381px';
+    return (
+      'src="' + image + '" srcset="' + image.replace(/\.webp$/i, '-480.webp') + ' 480w, ' + image +
+      ' 960w" sizes="' + sizes + '" decoding="async" loading="' + (prioritize ? 'eager' : 'lazy') + '"' +
+      (prioritize ? ' fetchpriority="high"' : '')
+    );
+  }
+
   function getParam(name) {
     try {
       return new URLSearchParams(window.location.search).get(name) || '';
@@ -21,11 +33,12 @@
   const servicesMount = document.getElementById('services-grid-mount');
   if (servicesMount) {
     servicesMount.innerHTML = D.services
-      .map(function (srv) {
+      .map(function (srv, index) {
+        const prioritize = index === 0 && document.body.getAttribute('data-nav') === 'services';
         return (
           '<article class="card reveal">' +
           '<div class="card-media">' +
-          '<img src="' + esc(srv.image) + '" alt="' + esc(srv.title) + ' in Delhi" loading="lazy">' +
+          '<img ' + responsiveImage(srv.image, prioritize, 3) + ' alt="' + esc(srv.title) + ' in Delhi">' +
           '<span class="card-badge">' + esc(srv.badge) + '</span>' +
           '</div>' +
           '<div class="card-body">' +
@@ -57,12 +70,13 @@
     const limit = parseInt(portfolioMount.getAttribute('data-limit') || '0', 10);
     const list = limit > 0 ? D.portfolioItems.slice(0, limit) : D.portfolioItems;
     portfolioMount.innerHTML = list
-      .map(function (item) {
+      .map(function (item, index) {
+        const prioritize = index === 0 && document.body.getAttribute('data-nav') === 'portfolio';
         return (
           '<article class="card reveal" data-category="' + esc(item.categorySlug) + '">' +
           '<a href="' + esc(item.image) + '" class="card-media" style="display:block;" ' +
           'data-lightbox-src="' + esc(item.image) + '" data-lightbox-title="' + esc(item.title) + '" data-lightbox-cat="' + esc(item.categoryName) + '">' +
-          '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy">' +
+          '<img ' + responsiveImage(item.image, prioritize, 4) + ' alt="' + esc(item.title) + '">' +
           '<span class="card-badge">' + esc(item.categoryName) + '</span></a>' +
           '<div class="card-body">' +
           '<h3 class="card-title" style="font-size:1.02rem;">' + esc(item.title) + '</h3>' +
@@ -154,11 +168,12 @@
       : D.blogs;
 
     blogMount.innerHTML = filteredBlogs
-      .map(function (post) {
+      .map(function (post, index) {
+        const prioritize = index === 0 && document.body.getAttribute('data-nav') === 'blog';
         return (
           '<article class="card reveal">' +
           '<a href="blog-details.html?slug=' + encodeURIComponent(post.slug) + '" class="card-media" style="display:block;">' +
-          '<img src="' + esc(post.image) + '" alt="' + esc(post.title) + '" loading="lazy">' +
+          '<img ' + responsiveImage(post.image, prioritize, 3) + ' alt="' + esc(post.title) + '">' +
           '<span class="card-badge">' + esc(post.categoryName) + '</span></a>' +
           '<div class="card-body">' +
           '<h3 class="card-title"><a href="blog-details.html?slug=' + encodeURIComponent(post.slug) + '">' + esc(post.title) + '</a></h3>' +
@@ -211,7 +226,7 @@
     srvDetailMount.innerHTML =
       '<div class="reveal">' +
       '<div class="card" style="margin-bottom:2rem;"><div class="card-media" style="aspect-ratio:16/11;">' +
-      '<img src="' + esc(srv.image) + '" alt="' + esc(srv.title) + ' in Delhi"></div></div>' +
+      '<img src="' + esc(srv.image) + '" alt="' + esc(srv.title) + ' in Delhi" decoding="async" fetchpriority="high"></div></div>' +
       '<h2 class="section-title" style="font-size:1.65rem;margin-bottom:.85rem;">About This Studio Service</h2>' +
       '<p style="color:var(--text-secondary);font-size:1.02rem;line-height:1.75;margin-bottom:1.75rem;">' + esc(srv.fullDescription) + '</p>' +
       '<div class="card" style="padding:1.6rem;background-color:var(--bg-surface);">' +
@@ -260,7 +275,7 @@
 
     blogDetailMount.innerHTML =
       '<div class="card" style="margin-bottom:2.25rem;"><div class="card-media" style="aspect-ratio:16/9;">' +
-      '<img src="' + esc(post.image) + '" alt="' + esc(post.title) + '"></div></div>' +
+      '<img src="' + esc(post.image) + '" alt="' + esc(post.title) + '" decoding="async" fetchpriority="high"></div></div>' +
       '<div class="blog-article-body" style="font-size:1.05rem;line-height:1.8;color:var(--text-secondary);">' +
       post.content + '</div>';
 
@@ -272,7 +287,7 @@
           return (
             '<article class="card reveal">' +
             '<a href="blog-details.html?slug=' + encodeURIComponent(r.slug) + '" class="card-media" style="display:block;">' +
-            '<img src="' + esc(r.image) + '" alt="' + esc(r.title) + '" loading="lazy"></a>' +
+            '<img ' + responsiveImage(r.image, false, 3) + ' alt="' + esc(r.title) + '"></a>' +
             '<div class="card-body"><h3 class="card-title" style="font-size:1.04rem;">' +
             '<a href="blog-details.html?slug=' + encodeURIComponent(r.slug) + '">' + esc(r.title) + '</a></h3>' +
             '<span style="font-size:.82rem;color:var(--text-muted);">' + esc(r.readTime) + '</span></div></article>'

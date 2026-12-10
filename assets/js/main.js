@@ -24,17 +24,61 @@
     const mobileBtn = document.getElementById('mobileMenuToggle');
     const navMenu = document.getElementById('primaryNavMenu');
     if (mobileBtn && navMenu) {
+      function closeMobileMenu() {
+        navMenu.classList.remove('open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileBtn.setAttribute('aria-label', 'Open navigation menu');
+        navMenu.querySelectorAll('.nav-item.has-dropdown.open').forEach(function (item) {
+          item.classList.remove('open');
+          const link = item.querySelector('.nav-link');
+          if (link) link.setAttribute('aria-expanded', 'false');
+        });
+      }
+
       mobileBtn.addEventListener('click', function () {
-        const open = navMenu.classList.toggle('open');
+        const open = !navMenu.classList.contains('open');
+        if (open) navMenu.classList.add('open');
+        else closeMobileMenu();
         mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      });
+
+      navMenu.querySelectorAll('a').forEach(function (link) {
+        if (link.classList.contains('nav-link') && link.parentElement.classList.contains('has-dropdown')) return;
+        link.addEventListener('click', function () {
+          if (window.innerWidth <= 1024) closeMobileMenu();
+        });
+      });
+
+      document.addEventListener('click', function (event) {
+        if (
+          window.innerWidth <= 1024 &&
+          navMenu.classList.contains('open') &&
+          !navMenu.contains(event.target) &&
+          !mobileBtn.contains(event.target)
+        ) {
+          closeMobileMenu();
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+          closeMobileMenu();
+          mobileBtn.focus();
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 1024 && navMenu.classList.contains('open')) closeMobileMenu();
       });
     }
 
     document.querySelectorAll('.nav-item.has-dropdown > .nav-link').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        if (window.innerWidth <= 960) {
-          e.preventDefault();
-          link.parentElement.classList.toggle('open');
+      link.addEventListener('click', function (event) {
+        if (window.innerWidth <= 1024) {
+          event.preventDefault();
+          const open = link.parentElement.classList.toggle('open');
+          link.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
       });
     });

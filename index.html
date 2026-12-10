@@ -14,6 +14,7 @@
   <script>
     window.__DEFAULT_THEME__ = 'dark-creative';
   </script>
+  <link rel="preload" as="image" href="assets/images/hero-studio.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -45,7 +46,7 @@
     <!-- 1. Hero Section with Background Video -->
     <section class="hero-section">
       <div class="hero-media-bg" aria-hidden="true">
-        <video autoplay muted loop playsinline preload="none" poster="assets/images/hero-studio.jpg">
+        <video autoplay muted loop playsinline preload="none" poster="assets/images/hero-studio.webp">
           <source src="assets/videos/showreel.mp4" type="video/mp4" media="(min-width: 681px)">
         </video>
       </div>
@@ -138,7 +139,7 @@
         <div class="reveal">
           <div class="card" style="border-radius:24px;">
             <div class="card-media" style="aspect-ratio:16/11;">
-              <img src="assets/images/studio-cyclorama.jpg" alt="Commercial photography studio setup in Delhi" loading="lazy">
+              <img src="assets/images/studio-cyclorama.webp" srcset="assets/images/studio-cyclorama-480.webp 480w, assets/images/studio-cyclorama.webp 960w" sizes="(max-width: 680px) calc(100vw - 2rem), 50vw" alt="Commercial photography studio setup in Delhi" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
@@ -245,42 +246,42 @@
         </div>
         <div class="grid-3">
           <div class="card reveal">
-            <div class="card-media"><img class="industry-beauty-photo" src="assets/images/pexels-fahadputhawala-35458347.jpg" alt="Cosmetic serum and spray bottles displayed on a studio set" loading="lazy"></div>
+            <div class="card-media"><img class="industry-beauty-photo" src="assets/images/pexels-fahadputhawala-35458347.webp" srcset="assets/images/pexels-fahadputhawala-35458347-480.webp 480w, assets/images/pexels-fahadputhawala-35458347-960.webp 960w, assets/images/pexels-fahadputhawala-35458347.webp 1400w" sizes="(max-width: 680px) calc(100vw - 2rem), (max-width: 960px) calc((100vw - 4.25rem) / 2), (max-width: 1240px) calc((100vw - 6rem) / 3), 381px" alt="Cosmetic serum and spray bottles displayed on a studio set" loading="lazy" decoding="async"></div>
             <div class="card-body">
               <h3 class="card-title">Beauty &amp; Cosmetics</h3>
               <p class="card-text" style="margin:0;">Glass serum bottles, skincare jars, texture swatches, and sunlit stone compositions.</p>
             </div>
           </div>
           <div class="card reveal">
-            <div class="card-media"><img src="assets/images/jewellery-shoot.jpg" alt="Jewellery Photography in Delhi" loading="lazy"></div>
+            <div class="card-media"><img src="assets/images/jewellery-shoot.webp" srcset="assets/images/jewellery-shoot-480.webp 480w, assets/images/jewellery-shoot.webp 960w" sizes="(max-width: 680px) calc(100vw - 2rem), (max-width: 960px) calc((100vw - 4.25rem) / 2), (max-width: 1240px) calc((100vw - 6rem) / 3), 381px" alt="Jewellery Photography in Delhi" loading="lazy" decoding="async"></div>
             <div class="card-body">
               <h3 class="card-title">Luxury Jewellery</h3>
               <p class="card-text" style="margin:0;">Focus-stacked gold, diamond, bridal sets, and chronograph watches with crisp facet fire.</p>
             </div>
           </div>
           <div class="card reveal">
-            <div class="card-media"><img src="assets/images/fashion-shoot.jpg" alt="Fashion Photography in Delhi" loading="lazy"></div>
+            <div class="card-media"><img src="assets/images/fashion-shoot.webp" srcset="assets/images/fashion-shoot-480.webp 480w, assets/images/fashion-shoot.webp 960w" sizes="(max-width: 680px) calc(100vw - 2rem), (max-width: 960px) calc((100vw - 4.25rem) / 2), (max-width: 1240px) calc((100vw - 6rem) / 3), 381px" alt="Fashion Photography in Delhi" loading="lazy" decoding="async"></div>
             <div class="card-body">
               <h3 class="card-title">Fashion &amp; Apparel</h3>
               <p class="card-text" style="margin:0;">Editorial model lookbooks, handbags, footwear, and ghost mannequin garment catalogs.</p>
             </div>
           </div>
           <div class="card reveal">
-            <div class="card-media"><img src="assets/images/food-shoot.jpg" alt="Food Photography in Delhi" loading="lazy"></div>
+            <div class="card-media"><img src="assets/images/food-shoot.webp" srcset="assets/images/food-shoot-480.webp 480w, assets/images/food-shoot.webp 960w" sizes="(max-width: 680px) calc(100vw - 2rem), (max-width: 960px) calc((100vw - 4.25rem) / 2), (max-width: 1240px) calc((100vw - 6rem) / 3), 381px" alt="Food Photography in Delhi" loading="lazy" decoding="async"></div>
             <div class="card-body">
               <h3 class="card-title">Food &amp; Beverage</h3>
               <p class="card-text" style="margin:0;">Plated dishes, artisanal snacks, coffee &amp; citrus drinks styled for menus and FMCG packs.</p>
             </div>
           </div>
           <div class="card reveal">
-            <div class="card-media"><img src="assets/images/electronics-shoot.jpg" alt="Consumer Electronics Product Photography" loading="lazy"></div>
+            <div class="card-media"><img src="assets/images/electronics-shoot.webp" srcset="assets/images/electronics-shoot-480.webp 480w, assets/images/electronics-shoot.webp 960w" sizes="(max-width: 680px) calc(100vw - 2rem), (max-width: 960px) calc((100vw - 4.25rem) / 2), (max-width: 1240px) calc((100vw - 6rem) / 3), 381px" alt="Consumer Electronics Product Photography" loading="lazy" decoding="async"></div>
             <div class="card-body">
               <h3 class="card-title">Consumer Electronics</h3>
               <p class="card-text" style="margin:0;">Audio hardware, smart wearables, and matte gadgets lit to define edges and ports clearly.</p>
             </div>
           </div>
           <div class="card reveal">
-            <div class="card-media"><img src="assets/images/lifestyle-shoot.jpg" alt="Lifestyle Product Photography in Delhi" loading="lazy"></div>
+            <div class="card-media"><img src="assets/images/lifestyle-shoot.webp" srcset="assets/images/lifestyle-shoot-480.webp 480w, assets/images/lifestyle-shoot.webp 960w" sizes="(max-width: 680px) calc(100vw - 2rem), (max-width: 960px) calc((100vw - 4.25rem) / 2), (max-width: 1240px) calc((100vw - 6rem) / 3), 381px" alt="Lifestyle Product Photography in Delhi" loading="lazy" decoding="async"></div>
             <div class="card-body">
               <h3 class="card-title">Lifestyle &amp; Home</h3>
               <p class="card-text" style="margin:0;">Ceramics, homeware, and everyday essentials photographed in warm interior vignettes.</p>
@@ -309,9 +310,9 @@
 
         <div class="reveal">
           <div class="ba-wrapper" data-ba-slider>
-            <img class="ba-img" src="assets/images/after-retouched.jpg" alt="Retouched commercial product photograph" loading="lazy">
+            <img class="ba-img" src="assets/images/after-retouched.webp" srcset="assets/images/after-retouched-480.webp 480w, assets/images/after-retouched.webp 960w" sizes="(max-width: 680px) calc(100vw - 2rem), 50vw" alt="Retouched commercial product photograph" loading="lazy" decoding="async">
             <div class="ba-before-layer">
-              <img src="assets/images/before-raw.jpg" alt="Unretouched raw studio camera shot" loading="lazy">
+              <img src="assets/images/before-raw.webp" srcset="assets/images/before-raw-480.webp 480w, assets/images/before-raw.webp 960w" sizes="(max-width: 680px) calc(100vw - 2rem), 50vw" alt="Unretouched raw studio camera shot" loading="lazy" decoding="async">
             </div>
             <div class="ba-handle" aria-hidden="true">&harr;</div>
             <span class="ba-label ba-label-before">Raw Camera Capture</span>

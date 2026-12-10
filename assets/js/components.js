@@ -187,7 +187,7 @@
       '<li class="nav-item"><a class="nav-link ' + (activeNav === 'about' ? 'active' : '') + '" href="about.html">About</a></li>' +
       '<li class="nav-item"><a class="nav-link ' + (activeNav === 'studio' ? 'active' : '') + '" href="studio.html">Our Studio</a></li>' +
       '<li class="nav-item"><a class="nav-link ' + (activeNav === 'portfolio' ? 'active' : '') + '" href="portfolio.html">Portfolio</a></li>' +
-      '<li class="nav-item has-dropdown"><a class="nav-link ' + (activeNav === 'services' ? 'active' : '') + '" href="services.html">Services <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>' +
+      '<li class="nav-item has-dropdown"><a class="nav-link ' + (activeNav === 'services' ? 'active' : '') + '" href="services.html" aria-haspopup="true" aria-expanded="false">Services <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>' +
       '<div class="nav-dropdown" role="menu"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;padding-bottom:.6rem;border-bottom:1px solid var(--border-subtle);"><strong style="font-size:.85rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;">Commercial Services</strong><a href="services.html" class="link-arrow" style="font-size:.84rem;">View All Services &rarr;</a></div>' +
       '<div class="dropdown-grid">' + serviceDropdownLinks + '</div></div></li>' +
       '<li class="nav-item"><a class="nav-link ' + (activeNav === 'blog' ? 'active' : '') + '" href="blog.html">Blog</a></li>' +
@@ -195,7 +195,7 @@
       '</ul></nav>' +
       '<div class="nav-actions">' +
       '<a href="booking.html" class="btn btn-primary btn-sm btn-magnetic btn-book-header">Book a Photoshoot</a>' +
-      '<button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">' +
+      '<button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Open navigation menu" aria-controls="primaryNavMenu" aria-expanded="false">' +
       '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
       '</button></div></div></header>';
   }

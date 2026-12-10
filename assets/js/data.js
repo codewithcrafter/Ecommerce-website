@@ -36,7 +36,7 @@ window.STUDIO_DATA = {
         'Multi-aspect exports for web, print & ads'
       ],
       turnaround: '3-5 Business Days',
-      image: 'assets/images/luxury-product.jpg'
+      image: 'assets/images/luxury-product.webp'
     },
     {
       title: 'E-Commerce Photography',
@@ -51,7 +51,7 @@ window.STUDIO_DATA = {
         'WebP & sRGB JPEG batch delivery'
       ],
       turnaround: '2-4 Business Days',
-      image: 'assets/images/ecommerce-white.jpg'
+      image: 'assets/images/ecommerce-white.webp'
     },
     {
       title: 'Fashion Photography',
@@ -66,7 +66,7 @@ window.STUDIO_DATA = {
         'True-to-swatch color calibration'
       ],
       turnaround: '4-6 Business Days',
-      image: 'assets/images/fashion-shoot.jpg'
+      image: 'assets/images/fashion-shoot.webp'
     },
     {
       title: 'Jewellery Photography',
@@ -81,7 +81,7 @@ window.STUDIO_DATA = {
         'Model hand/neck styling & white-background pairs'
       ],
       turnaround: '4-6 Business Days',
-      image: 'assets/images/jewellery-shoot.jpg'
+      image: 'assets/images/jewellery-shoot.webp'
     },
     {
       title: 'Food Photography',
@@ -96,7 +96,7 @@ window.STUDIO_DATA = {
         'Menu, delivery-app & billboard formats'
       ],
       turnaround: '3-5 Business Days',
-      image: 'assets/images/food-shoot.jpg'
+      image: 'assets/images/food-shoot.webp'
     },
     {
       title: 'Lifestyle Photography',
@@ -111,7 +111,7 @@ window.STUDIO_DATA = {
         'Art direction & prop sourcing included'
       ],
       turnaround: '5-7 Business Days',
-      image: 'assets/images/lifestyle-shoot.jpg'
+      image: 'assets/images/lifestyle-shoot.webp'
     },
     {
       title: '360-Degree Product Photography',
@@ -126,7 +126,7 @@ window.STUDIO_DATA = {
         'Ideal for footwear, electronics, bottles & bags'
       ],
       turnaround: '4-5 Business Days',
-      image: 'assets/images/electronics-shoot.jpg'
+      image: 'assets/images/electronics-shoot.webp'
     },
     {
       title: 'Photo Editing & Retouching',
@@ -141,7 +141,7 @@ window.STUDIO_DATA = {
         'Color variant recoloring & batch resizing'
       ],
       turnaround: '24-48 Hours',
-      image: 'assets/images/cosmetics-shoot.jpg'
+      image: 'assets/images/cosmetics-shoot.webp'
     },
     {
       title: 'White Background Photography',
@@ -156,7 +156,7 @@ window.STUDIO_DATA = {
         'Compliant 2000x2000px & custom marketplace crops'
       ],
       turnaround: '2-3 Business Days',
-      image: 'assets/images/ecommerce-white.jpg'
+      image: 'assets/images/ecommerce-white.webp'
     }
   ],
 
@@ -179,7 +179,7 @@ window.STUDIO_DATA = {
       categoryName: 'Cosmetics',
       client: 'D2C Skincare Brand',
       description: 'Sunlit travertine stone set highlighting amber dropper glass refraction and clean label typography.',
-      image: 'assets/images/cosmetics-shoot.jpg',
+      image: 'assets/images/cosmetics-shoot.webp',
       type: 'image'
     },
     {
@@ -188,7 +188,7 @@ window.STUDIO_DATA = {
       categoryName: 'Jewellery',
       client: 'Fine Jewellery Atelier',
       description: 'Focus-stacked macro jewellery composition balancing warm metal highlights with crisp gem brilliance.',
-      image: 'assets/images/jewellery-shoot.jpg',
+      image: 'assets/images/jewellery-shoot.webp',
       type: 'image'
     },
     {
@@ -197,7 +197,7 @@ window.STUDIO_DATA = {
       categoryName: 'Fashion',
       client: 'Contemporary Apparel Label',
       description: 'Clean white cyclorama fashion shoot highlighting fabric drape, structure, and accessory textures.',
-      image: 'assets/images/fashion-shoot.jpg',
+      image: 'assets/images/fashion-shoot.webp',
       type: 'image'
     },
     {
@@ -206,7 +206,7 @@ window.STUDIO_DATA = {
       categoryName: 'Food',
       client: 'Hospitality & Bistro Brand',
       description: 'Fresh natural-daylight style plating study crafted for menu boards and digital campaigns.',
-      image: 'assets/images/food-shoot.jpg',
+      image: 'assets/images/food-shoot.webp',
       type: 'image'
     },
     {
@@ -215,7 +215,7 @@ window.STUDIO_DATA = {
       categoryName: 'Electronics',
       client: 'Consumer Audio Brand',
       description: 'Precision rim-lit studio hardware photograph isolating brushed metal and soft-touch earcups.',
-      image: 'assets/images/electronics-shoot.jpg',
+      image: 'assets/images/electronics-shoot.webp',
       type: 'image'
     },
     {
@@ -224,7 +224,7 @@ window.STUDIO_DATA = {
       categoryName: 'Lifestyle',
       client: 'Home & Living Collective',
       description: 'Warm lifestyle composition pairing handcrafted ceramics with soft morning window shadows.',
-      image: 'assets/images/lifestyle-shoot.jpg',
+      image: 'assets/images/lifestyle-shoot.webp',
       type: 'image'
     },
     {
@@ -233,7 +233,7 @@ window.STUDIO_DATA = {
       categoryName: 'E-Commerce',
       client: 'Athletic Footwear Seller',
       description: 'Amazon and Flipkart compliant pure white isolated sneaker angle with calibrated contact shadow.',
-      image: 'assets/images/ecommerce-white.jpg',
+      image: 'assets/images/ecommerce-white.webp',
       type: 'image'
     },
     {
@@ -242,7 +242,7 @@ window.STUDIO_DATA = {
       categoryName: 'Luxury',
       client: 'Luxury Fragrance House',
       description: 'Crisp optical refraction study on light stone pedestal for hero e-commerce and print banners.',
-      image: 'assets/images/luxury-product.jpg',
+      image: 'assets/images/luxury-product.webp',
       type: 'image'
     },
     {
@@ -251,7 +251,7 @@ window.STUDIO_DATA = {
       categoryName: 'Jewellery',
       client: 'Horology Collection',
       description: 'Clean metallic dial reflections and strap texture lit on an optical macro bench.',
-      image: 'assets/images/watch-macro.jpg',
+      image: 'assets/images/watch-macro.webp',
       type: 'image'
     },
     {
@@ -260,7 +260,7 @@ window.STUDIO_DATA = {
       categoryName: 'Cosmetics',
       client: 'Botanical Beauty Line',
       description: 'Overhead flat-lay geometry crafted for e-commerce banners and social campaign carousels.',
-      image: 'assets/images/skincare-flatlay.jpg',
+      image: 'assets/images/skincare-flatlay.webp',
       type: 'image'
     },
     {
@@ -325,21 +325,21 @@ window.STUDIO_DATA = {
       category: 'Studio Production',
       description: 'Behind-the-scenes lighting rigs, macro motion sweeps, and product styling inside our Delhi studio.',
       video: 'assets/videos/showreel.mp4',
-      poster: 'assets/images/studio-cyclorama.jpg'
+      poster: 'assets/images/studio-cyclorama.webp'
     },
     {
       title: 'Studio Lighting & Camera Rig Motion',
       category: 'Optics & Turntable',
       description: 'Tethered studio workflow, strobe positioning, and color-calibrated product framing in motion.',
       video: 'assets/videos/studio-bts.mp4',
-      poster: 'assets/images/hero-studio.jpg'
+      poster: 'assets/images/hero-studio.webp'
     },
     {
       title: 'Cosmetics & Brand Motion Showcase',
       category: 'Commercial Reels',
       description: 'Smooth slider and turntable cinematography crafted for D2C product launch pages and reels.',
       video: 'assets/videos/product-motion.mp4',
-      poster: 'assets/images/cosmetics-shoot.jpg'
+      poster: 'assets/images/cosmetics-shoot.webp'
     }
   ],
 
@@ -356,7 +356,7 @@ window.STUDIO_DATA = {
       categoryName: 'Marketplace Guides',
       title: 'Marketplace Product Image Checklist for Amazon, Flipkart & Shopify Brands',
       excerpt: 'Learn the exact pixel dimensions, pure white background rules, and secondary gallery stack needed to maximize click-through rates.',
-      image: 'assets/images/ecommerce-white.jpg',
+      image: 'assets/images/ecommerce-white.webp',
       author: 'Atelier Editorial Desk',
       published: 'November 18, 2026',
       readTime: '5 min read',
@@ -368,7 +368,7 @@ window.STUDIO_DATA = {
       categoryName: 'Studio Lighting',
       title: 'Lighting Glass Skincare & Jewellery Without Harsh Studio Reflections',
       excerpt: 'How our New Delhi studio shapes diffused scrims, negative fill, and focus stacking to keep metallic and glass surfaces spotless.',
-      image: 'assets/images/jewellery-shoot.jpg',
+      image: 'assets/images/jewellery-shoot.webp',
       author: 'Lead Lighting Director',
       published: 'November 26, 2026',
       readTime: '6 min read',
@@ -380,7 +380,7 @@ window.STUDIO_DATA = {
       categoryName: 'Conversion Strategy',
       title: 'Why Studio-Grade Visuals Lower Return Rates for D2C Brands in Delhi NCR',
       excerpt: 'Accurate color rendering, tactile detail shots, and 360-degree spins bridge the trust gap when shoppers cannot touch your product.',
-      image: 'assets/images/cosmetics-shoot.jpg',
+      image: 'assets/images/cosmetics-shoot.webp',
       author: 'Creative Production Team',
       published: 'December 3, 2026',
       readTime: '4 min read',

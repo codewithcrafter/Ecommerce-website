@@ -28,6 +28,7 @@
     let ringX = -100;
     let ringY = -100;
     let visible = false;
+    let animationFrame = null;
 
     window.addEventListener('mousemove', function (e) {
       mouseX = e.clientX;
@@ -37,7 +38,7 @@
         ringY = mouseY;
         visible = true;
       }
-      dot.style.transform = 'translate3d(' + (mouseX - 3.5) + 'px, ' + (mouseY - 3.5) + 'px, 0)';
+      if (animationFrame === null) animationFrame = requestAnimationFrame(tick);
     });
 
     document.addEventListener('mouseleave', function () {
@@ -51,14 +52,15 @@
     });
 
     function tick() {
+      animationFrame = null;
       ringX += (mouseX - ringX) * 0.18;
       ringY += (mouseY - ringY) * 0.18;
-      const w = ring.offsetWidth || 34;
-      const h = ring.offsetHeight || 34;
-      ring.style.transform = 'translate3d(' + (ringX - w / 2) + 'px, ' + (ringY - h / 2) + 'px, 0)';
-      requestAnimationFrame(tick);
+      ring.style.transform = 'translate3d(' + ringX + 'px, ' + ringY + 'px, 0) translate(-50%, -50%)';
+      dot.style.transform = 'translate3d(' + (mouseX - 3.5) + 'px, ' + (mouseY - 3.5) + 'px, 0)';
+      if (Math.abs(mouseX - ringX) > 0.1 || Math.abs(mouseY - ringY) > 0.1) {
+        animationFrame = requestAnimationFrame(tick);
+      }
     }
-    requestAnimationFrame(tick);
 
     // Interactive cursor state over buttons vs media
     document.addEventListener('mouseover', function (e) {
