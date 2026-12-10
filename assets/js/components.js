@@ -150,6 +150,7 @@
   const headerHost = document.getElementById('site-header-mount');
   if (headerHost && D) {
     const socialPills = D.site.socialLinks
+      .filter(function (s) { return s.platform !== 'whatsapp'; })
       .map(function (s) {
         return '<a class="social-pill" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">' + socialSvg(s.platform) + '</a>';
       })

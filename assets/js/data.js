@@ -147,10 +147,10 @@ window.STUDIO_DATA = {
       title: 'White Background Photography',
       slug: 'white-background-photography',
       badge: 'Marketplace Must',
-      shortDescription: 'Pure #FFFFFF isolated product shots with clean edges and realistic grounding shadows for instant marketplace approval.',
+      shortDescription: 'Pure white isolated product shots with clean edges and realistic grounding shadows for instant marketplace approval.',
       fullDescription: 'Pure white background imagery remains the backbone of high-converting e-commerce product pages. We light products in-camera against bright cyclorama sweeps and refine cutouts carefully so edges remain crisp without harsh halos on Amazon, Flipkart, and Google Shopping.',
       deliverables: [
-        'Pure #FFFFFF background isolation',
+        'Pure white background isolation',
         'Soft natural contact shadow or clean reflection',
         'Zero halo edges around hair, glass & mesh',
         'Compliant 2000x2000px & custom marketplace crops'
@@ -232,7 +232,7 @@ window.STUDIO_DATA = {
       categorySlug: 'ecommerce',
       categoryName: 'E-Commerce',
       client: 'Athletic Footwear Seller',
-      description: 'Amazon and Flipkart compliant #FFFFFF isolated sneaker angle with calibrated contact shadow.',
+      description: 'Amazon and Flipkart compliant pure white isolated sneaker angle with calibrated contact shadow.',
       image: 'assets/images/ecommerce-white.jpg',
       type: 'image'
     },
@@ -360,7 +360,7 @@ window.STUDIO_DATA = {
       author: 'Atelier Editorial Desk',
       published: 'November 18, 2026',
       readTime: '5 min read',
-      content: '<p>High-performing marketplace listings rarely rely on a single angle. Buyers scrolling Amazon, Flipkart, or Shopify evaluate scale, texture, and packaging clarity within seconds before reading bullet points.</p><h3>1. Pure #FFFFFF Primary Thumbnail</h3><p>Your main catalog image should occupy roughly 85% of the square frame on a clean #FFFFFF background with no promotional overlays or watermarks. Proper in-camera separation prevents jagged cutout edges around translucent glass and fine fabrics.</p><h3>2. Build a 6-Image Conversion Stack</h3><ul><li><strong>Image 1:</strong> Crisp hero front-three-quarter angle on pure white.</li><li><strong>Image 2:</strong> Macro close-up showcasing texture, ingredients, or stitching.</li><li><strong>Image 3:</strong> Scale-in-hand or dimension callout frame.</li><li><strong>Image 4:</strong> Lifestyle environment shot illustrating everyday usage.</li><li><strong>Image 5:</strong> Packaging back/side for ingredient or specification transparency.</li><li><strong>Image 6:</strong> Short product spin or benefit infographic.</li></ul><h3>3. Consistent Color Calibration</h3><p>When product color matches customer expectations upon delivery, return rates drop noticeably. Shooting with calibrated studio strobes and standardized ICC profiles keeps your entire SKU catalog uniform.</p>'
+      content: '<p>High-performing marketplace listings rarely rely on a single angle. Buyers scrolling Amazon, Flipkart, or Shopify evaluate scale, texture, and packaging clarity within seconds before reading bullet points.</p><h3>1. Pure White Primary Thumbnail</h3><p>Your main catalog image should occupy roughly 85% of the square frame on a clean white background with no promotional overlays or watermarks. Proper in-camera separation prevents jagged cutout edges around translucent glass and fine fabrics.</p><h3>2. Build a 6-Image Conversion Stack</h3><ul><li><strong>Image 1:</strong> Crisp hero front-three-quarter angle on pure white.</li><li><strong>Image 2:</strong> Macro close-up showcasing texture, ingredients, or stitching.</li><li><strong>Image 3:</strong> Scale-in-hand or dimension callout frame.</li><li><strong>Image 4:</strong> Lifestyle environment shot illustrating everyday usage.</li><li><strong>Image 5:</strong> Packaging back/side for ingredient or specification transparency.</li><li><strong>Image 6:</strong> Short product spin or benefit infographic.</li></ul><h3>3. Consistent Color Calibration</h3><p>When product color matches customer expectations upon delivery, return rates drop noticeably. Shooting with calibrated studio strobes and standardized ICC profiles keeps your entire SKU catalog uniform.</p>'
     },
     {
       slug: 'lighting-glass-skincare-jewellery-studio-guide',
@@ -406,7 +406,7 @@ window.STUDIO_DATA = {
     },
     {
       question: 'Are your photos compliant with Amazon, Flipkart, and Nykaa guidelines?',
-      answer: 'Yes. We capture and export dedicated pure #FFFFFF background files, proper frame-fill ratios, and sRGB JPEG/WebP dimensions aligned with major Indian and global marketplace rules.'
+      answer: 'Yes. We capture and export dedicated pure white background files, proper frame-fill ratios, and sRGB JPEG/WebP dimensions aligned with major Indian and global marketplace rules.'
     },
     {
       question: 'Can we attend the photoshoot or review frames live?',

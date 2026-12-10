@@ -109,6 +109,10 @@ button, input, select, textarea {
   margin-inline: auto;
 }
 
+#site-header-mount {
+  display: contents;
+}
+
 .section {
   padding: 5.5rem 0;
   position: relative;
@@ -358,7 +362,7 @@ button, input, select, textarea {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 900;
+  z-index: 1000;
   background: linear-gradient(100deg, rgba(7, 11, 20, 0.97), rgba(9, 24, 42, 0.94) 55%, rgba(8, 22, 38, 0.95));
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
@@ -537,6 +541,14 @@ button, input, select, textarea {
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
+}
+
+.hero-grid > *,
+.section-head > *,
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > * {
+  min-width: 0;
 }
 
 .hero-section::before {
@@ -857,6 +869,10 @@ button, input, select, textarea {
   height: 100%;
   object-fit: cover;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-media img.industry-beauty-photo {
+  object-position: center 23%;
 }
 
 .card-media::after {
@@ -1281,6 +1297,7 @@ button, input, select, textarea {
 
 .form-control {
   width: 100%;
+  min-width: 0;
   padding: 0.75rem 0.95rem;
   border-radius: 12px;
   border: 1px solid var(--border-strong);
@@ -1294,6 +1311,11 @@ button, input, select, textarea {
   outline: none;
   border-color: #168bff;
   box-shadow: 0 0 0 3px var(--accent-soft), 0 0 22px rgba(0, 145, 255, 0.2);
+}
+
+.form-control,
+.form-label {
+  overflow-wrap: anywhere;
 }
 
 textarea.form-control {

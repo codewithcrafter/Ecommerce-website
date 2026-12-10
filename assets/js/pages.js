@@ -84,7 +84,7 @@
         return (
           '<article class="video-card reveal">' +
           '<div class="video-frame">' +
-          '<video muted loop autoplay playsinline preload="metadata" poster="' + esc(v.poster) + '">' +
+          '<video muted loop playsinline preload="none" poster="' + esc(v.poster) + '">' +
           '<source src="' + esc(v.video) + '" type="video/mp4">' +
           '</video>' +
           '<button type="button" class="video-popup-trigger" data-video-src="' + esc(v.video) + '" data-video-title="' + esc(v.title) + '" aria-label="Play ' + esc(v.title) + '">&#9654;</button>' +

@@ -4,12 +4,12 @@
 
 @media (max-width: 1100px) {
   .hero-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
     gap: 2rem;
   }
 
   .hero-content {
-    grid-column: 1 / -1;
+    grid-column: auto;
   }
 
   .process-grid {
@@ -31,20 +31,23 @@
   }
 
   .nav-menu {
-    position: fixed;
-    top: 77px;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: auto;
+    height: calc(100vh - 77px);
+    height: calc(100dvh - 77px);
     background-color: var(--bg-page);
     flex-direction: column;
     align-items: stretch;
     padding: 1.5rem;
     gap: 0.4rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
     transform: translateX(100%);
     transition: transform 0.28s ease;
-    z-index: 920;
+    z-index: 1;
     border-top: 1px solid var(--border-subtle);
   }
 
@@ -78,13 +81,64 @@
   }
 }
 
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-content {
+    grid-column: auto;
+  }
+
+  .hero-booking-card {
+    width: min(100%, 620px);
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 680px) {
+  .container {
+    width: min(1240px, calc(100% - 2rem));
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
   }
 
   .hero-content {
     grid-column: auto;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding: 3.5rem 0;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+  }
+
+  .hero-booking-card {
+    padding: 1.35rem;
+  }
+
+  .hero-cta-group {
+    gap: 0.7rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-cta-group .btn {
+    flex: 1 1 100%;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-head > .btn {
+    max-width: 100%;
   }
 
   .popup-modal-card {
@@ -121,8 +175,43 @@
     font-size: 1.25rem;
   }
 
+  .metric-item span {
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
   .nav-actions .btn-book-header {
     display: none;
+  }
+
+  .top-strip-inner {
+    align-items: flex-start;
+  }
+
+  .top-contact-links {
+    gap: 0.5rem 0.9rem;
+    font-size: 0.75rem;
+  }
+
+  .simple-enquiry-form .form-control,
+  .form-control {
+    font-size: 16px;
+  }
+
+  body {
+    animation: none;
+  }
+
+  body::before,
+  body::after {
+    display: none;
+  }
+
+  .hero-section::before,
+  .hero-section::after,
+  .hero-media-bg video,
+  .hero-media-bg img {
+    animation: none;
   }
 
 
@@ -134,5 +223,19 @@
     padding: 0.85rem;
     right: 1rem;
     bottom: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-metrics {
+    gap: 0.4rem;
+  }
+
+  .metric-item span {
+    font-size: 0.68rem;
+  }
+
+  .nav-menu {
+    padding: 1rem;
   }
 }
