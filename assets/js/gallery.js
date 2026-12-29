@@ -13,7 +13,25 @@
       });
       document.querySelectorAll('[data-category]').forEach(function (item) {
         const cat = item.getAttribute('data-category');
-        item.style.display = filter === 'all' || cat === filter ? '' : 'none';
+        if (filter === 'all') {
+          item.style.display = item.hasAttribute('data-featured-hidden') ? 'none' : '';
+        } else {
+          item.style.display = cat === filter ? '' : 'none';
+        }
+      });
+    });
+
+    // 1b. Services Group Filtering (services.html)
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('.filter-pill[data-service-filter]');
+      if (!btn) return;
+      const group = btn.getAttribute('data-service-filter');
+      document.querySelectorAll('.filter-pill[data-service-filter]').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      document.querySelectorAll('[data-service-group]').forEach(function (card) {
+        const itemGroup = card.getAttribute('data-service-group');
+        card.style.display = group === 'all' || itemGroup === group ? '' : 'none';
       });
     });
 
@@ -88,16 +106,53 @@
       });
     }
 
-    // 3. Before / After Interactive Comparison Slider
+    // 4. Prevent unwanted cropping or stretching on portrait photos across frames
+    function markOrientation(img) {
+      if (!img || !img.naturalWidth || !img.naturalHeight) return;
+      const isPortrait = img.naturalHeight > img.naturalWidth * 1.05;
+      img.classList.toggle('is-portrait', isPortrait);
+      const frame = img.closest('.blog-lead-image, .blog-inline-image, .service-overview-image, .service-showcase-media');
+      if (frame) frame.classList.toggle('has-portrait-img', isPortrait);
+    }
+
+    function observeImageOrientations(scope) {
+      (scope || document)
+        .querySelectorAll('.card-media img, .blog-card-image img, .blog-lead-image img, .blog-inline-image img, .service-showcase-media img, .service-overview-image img')
+        .forEach(function (img) {
+          if (img.complete) {
+            markOrientation(img);
+          } else {
+            img.addEventListener('load', function () {
+              markOrientation(img);
+            }, { once: true });
+          }
+        });
+    }
+
+    observeImageOrientations(document);
+
+    const dynamicGrids = document.querySelectorAll('#portfolio-grid-mount, #services-grid-mount, #blog-grid-mount');
+    if (dynamicGrids.length && window.MutationObserver) {
+      const mo = new MutationObserver(function (mutations) {
+        mutations.forEach(function (m) {
+          if (m.target) observeImageOrientations(m.target);
+        });
+      });
+      dynamicGrids.forEach(function (grid) { mo.observe(grid, { childList: true }); });
+    }
+
+    // 5. Before / After Interactive Comparison Slider
     document.querySelectorAll('[data-ba-slider]').forEach(function (wrapper) {
       const range = wrapper.querySelector('.ba-range');
+      const afterImg = wrapper.querySelector('.ba-img');
       const beforeLayer = wrapper.querySelector('.ba-before-layer');
       const beforeImg = beforeLayer ? beforeLayer.querySelector('img') : null;
       const handle = wrapper.querySelector('.ba-handle');
 
       function syncWidth() {
-        if (beforeImg) {
+        if (beforeImg && wrapper.offsetWidth > 0 && wrapper.offsetHeight > 0) {
           beforeImg.style.width = wrapper.offsetWidth + 'px';
+          beforeImg.style.height = wrapper.offsetHeight + 'px';
         }
       }
 
@@ -108,6 +163,11 @@
       }
 
       syncWidth();
+      if (afterImg && !afterImg.complete) afterImg.addEventListener('load', syncWidth, { once: true });
+      if (beforeImg && !beforeImg.complete) beforeImg.addEventListener('load', syncWidth, { once: true });
+      if (window.ResizeObserver) {
+        new ResizeObserver(syncWidth).observe(wrapper);
+      }
       window.addEventListener('resize', syncWidth);
       if (range) {
         updateSlider(range.value || 50);

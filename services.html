@@ -3,55 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Photography Services in Delhi | E-Commerce, Jewellery, Fashion &amp; Food</title>
+  <link rel="icon" type="image/svg+xml" href="/product-photography-agency/assets/images/visualnest-mark.svg">
+  <title>Photography Services in Delhi | VisualNest Studio</title>
   <meta name="description" content="Explore all 9 commercial photography services offered by our Product Photography Agency in Delhi, including e-commerce, jewellery, fashion, food, lifestyle, 360-degree spins, and retouching.">
+  <link rel="canonical" href="/product-photography-agency/services">
   <meta name="keywords" content="Product Photography in Delhi, E-commerce Product Photography, Jewellery Photography in Delhi, Fashion Photography in Delhi, Food Photography in Delhi">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Photography Services in Delhi | Atelier Frame Delhi">
+  <meta property="og:title" content="Photography Services in Delhi | VisualNest Studio">
   <meta property="og:description" content="Complete commercial product photography services in New Delhi.">
-  <meta property="og:image" content="assets/images/luxury-product.jpg">
+  <meta property="og:image" content="/product-photography-agency/assets/images/srv-product.webp">
   <script>
     window.__DEFAULT_THEME__ = 'dark-creative';
   </script>
+  <link rel="preload" href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/themes.css">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/product-photography-agency/assets/css/themes.css">
+  <link rel="stylesheet" href="/product-photography-agency/assets/css/style.css">
+  <link rel="stylesheet" href="/product-photography-agency/assets/css/responsive.css">
 </head>
-<body data-nav="services">
+<body data-root="" data-nav="services">
   <div id="site-header-mount"></div>
 
   <div class="page-shell">
-    <section class="page-hero">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> / <span>Services</span>
-        </nav>
-        <span class="eyebrow">All Photography Verticals</span>
-        <h1 class="section-title" style="font-size:clamp(2rem,3.6vw,3rem);">Commercial Photography Services in Delhi</h1>
-        <p class="section-subtitle">
-          Select any service below to view deliverables, turnaround timelines, sample captures, and book a tailored studio session.
-        </p>
+    <!-- 1. Services Hero -->
+    <section class="page-hero service-index-hero">
+      <div class="container service-index-hero-grid">
+        <div class="service-index-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/product-photography-agency/">Home</a> / <span>Services</span>
+          </nav>
+          <span class="eyebrow">All Photography Verticals</span>
+          <h1 class="section-title">Commercial Photography Services in Delhi</h1>
+          <p class="section-subtitle">
+            From high-throughput pure white marketplace catalogs to macro jewellery focus-stacking, editorial fashion lookbooks, culinary styling, and 360&deg; product spins.
+          </p>
+          <div class="hero-cta-group" style="margin:1.5rem 0 0;">
+            <a href="#services-toc" class="btn btn-primary btn-magnetic">Table of Contents &darr;</a>
+            <a href="#service-breakdowns" class="btn btn-outline">Detailed Service Breakdown</a>
+            <a href="tel:8767595464" class="btn btn-soft">Call 8767595464</a>
+          </div>
+        </div>
+
+        <aside class="hero-booking-card service-hero-form reveal" id="services-hero-lead" aria-labelledby="services-hero-form-title">
+          <span class="eyebrow">Request a Quote</span>
+          <h2 id="services-hero-form-title">Plan Your Product Shoot</h2>
+          <p>Share your contact and SKU details for a tailored studio quote.</p>
+          <div data-mount-enquiry-form="servicesHeroEnquiryForm" data-form-variant="service-hero"></div>
+        </aside>
       </div>
     </section>
 
-    <section class="section">
+    <!-- 2. Studio Capabilities Strip (Moved from Homepage) -->
+    <section class="capabilities-strip" aria-label="Studio Capabilities">
+      <div class="container capabilities-list">
+        <span class="capability-chip"><span class="capability-dot"></span>Pure Marketplace Backgrounds</span>
+        <span class="capability-chip"><span class="capability-dot"></span>Tethered Live Client Review</span>
+        <span class="capability-chip"><span class="capability-dot"></span>Focus-Stacked Macro Jewellery</span>
+        <span class="capability-chip"><span class="capability-dot"></span>360&deg; Turntable &amp; Product Reels</span>
+        <span class="capability-chip"><span class="capability-dot"></span>Color-Calibrated ICC Delivery</span>
+      </div>
+    </section>
+
+    <!-- 3. Table of Contents for Every Service Vertical -->
+    <section class="section services-toc-section" id="services-toc">
       <div class="container">
-        <div class="grid-3" id="services-grid-mount"></div>
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Table of Contents</span>
+            <h2 class="section-title">Quick Navigation Across All Services</h2>
+            <p class="section-subtitle">Select any photography or retouching discipline below to jump directly to its dedicated section, deliverables, and visual showcase.</p>
+          </div>
+          <a href="#service-breakdowns" class="btn btn-outline btn-magnetic">Jump to Breakdown &darr;</a>
+        </div>
+
+        <nav class="services-toc-grid reveal" id="services-toc-mount" aria-label="Services table of contents"></nav>
+      </div>
+    </section>
+
+    <!-- 4. Separate Detailed Sections for Every Service -->
+    <section class="section section-surface" id="service-breakdowns">
+      <div class="container">
+        <div class="section-head centered reveal">
+          <span class="eyebrow">Detailed Service Guide</span>
+          <h2 class="section-title">Inside Every Commercial Photography Service</h2>
+          <p class="section-subtitle">Dedicated studio workflows, key deliverables, and visual examples across all 9 verticals.</p>
+        </div>
+        <div class="service-sections-stack" id="services-sections-mount"></div>
+      </div>
+    </section>
+
+    <!-- 5. Studio Enquiry Section -->
+    <section class="section service-contact-section" id="service-contact">
+      <div class="container service-contact-layout">
+        <div class="service-contact-copy">
+          <span class="eyebrow">Contact Our Studio</span>
+          <h2 class="section-title">Tell Us About Your Project</h2>
+          <p>Share your contact details and our New Delhi studio team will help you choose the right photography service and next steps.</p>
+          <div class="service-contact-details" aria-label="Studio contact information">
+            <a href="tel:8767595464">Call 8767595464</a>
+            <a href="mailto:lightyagami678@gmail.com">lightyagami678@gmail.com</a>
+          </div>
+        </div>
+        <div class="quick-project-card">
+          <span class="eyebrow">Quick Project Enquiry</span>
+          <h3>Share Your Project Details</h3>
+          <p>Tell us what you need and our studio team will get back to you.</p>
+          <div data-mount-enquiry-form="serviceContactForm" data-form-variant="quick-project"></div>
+        </div>
       </div>
     </section>
   </div>
 
   <div id="site-footer-mount"></div>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/components.js"></script>
-  <script src="assets/js/pages.js"></script>
-  <script src="assets/js/cursor.js"></script>
-  <script src="assets/js/animations.js"></script>
-  <script src="assets/js/gallery.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="/product-photography-agency/assets/js/data.js" defer></script>
+  <script src="/product-photography-agency/assets/js/components.js" defer></script>
+  <script src="/product-photography-agency/assets/js/pages.js" defer></script>
+  <script src="/product-photography-agency/assets/js/cursor.js" defer></script>
+  <script src="/product-photography-agency/assets/js/animations.js" defer></script>
+  <script src="/product-photography-agency/assets/js/gallery.js" defer></script>
+  <script src="/product-photography-agency/assets/js/main.js" defer></script>
 </body>
 </html>

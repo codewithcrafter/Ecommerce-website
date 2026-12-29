@@ -73,12 +73,71 @@
       });
     }
 
-    document.querySelectorAll('.nav-item.has-dropdown > .nav-link').forEach(function (link) {
+    document.querySelectorAll('.nav-item.has-dropdown').forEach(function (item) {
+      const link = item.querySelector(':scope > .nav-link');
+      const dropdown = item.querySelector(':scope > .nav-dropdown');
+      if (!link || !dropdown) return;
+      let closeTimer = null;
+
+      function setDesktopOpen(shouldOpen) {
+        clearTimeout(closeTimer);
+        item.classList.toggle('is-open', shouldOpen);
+        if (window.innerWidth > 1024) {
+          link.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        }
+      }
+
+      function scheduleDesktopClose() {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(function () {
+          setDesktopOpen(false);
+        }, 160);
+      }
+
+      item.addEventListener('mouseenter', function () {
+        if (window.innerWidth > 1024) setDesktopOpen(true);
+      });
+
+      item.addEventListener('mouseleave', function () {
+        if (window.innerWidth > 1024) scheduleDesktopClose();
+      });
+
+      dropdown.addEventListener('mouseenter', function () {
+        if (window.innerWidth > 1024) setDesktopOpen(true);
+      });
+
+      dropdown.addEventListener('mouseleave', function () {
+        if (window.innerWidth > 1024) scheduleDesktopClose();
+      });
+
+      item.addEventListener('focusin', function () {
+        if (window.innerWidth > 1024) setDesktopOpen(true);
+      });
+
+      item.addEventListener('focusout', function (event) {
+        if (window.innerWidth > 1024 && !item.contains(event.relatedTarget)) {
+          setDesktopOpen(false);
+        }
+      });
+
       link.addEventListener('click', function (event) {
         if (window.innerWidth <= 1024) {
           event.preventDefault();
-          const open = link.parentElement.classList.toggle('open');
+          const open = item.classList.toggle('open');
           link.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+      });
+
+      document.addEventListener('click', function (event) {
+        if (window.innerWidth > 1024 && item.classList.contains('is-open') && !item.contains(event.target)) {
+          setDesktopOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && item.classList.contains('is-open')) {
+          setDesktopOpen(false);
+          link.focus();
         }
       });
     });
@@ -97,11 +156,15 @@
         if (oa) oa.style.maxHeight = null;
         const ob = other.querySelector('.faq-question');
         if (ob) ob.setAttribute('aria-expanded', 'false');
+        const oi = other.querySelector('.faq-icon');
+        if (oi) oi.textContent = '+';
       });
 
       if (!isOpen && answer) {
         item.classList.add('open');
         btn.setAttribute('aria-expanded', 'true');
+        const icon = btn.querySelector('.faq-icon');
+        if (icon) icon.textContent = '−';
         answer.style.maxHeight = answer.scrollHeight + 'px';
       }
     });
@@ -173,7 +236,9 @@
       const formType = form.getAttribute('data-form-type') || '';
       const contactOnly = formType === 'contact';
       const bookingOnly = formType === 'booking';
-      const simpleForm = contactOnly || bookingOnly;
+      const callbackOnly = formType === 'callback';
+      const projectOnly = formType === 'quick-project';
+      const simpleForm = contactOnly || bookingOnly || callbackOnly || projectOnly;
       const fullName = getValue('full_name');
       const email = getValue('email');
       const phone = getValue('phone');
@@ -190,6 +255,8 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Please enter a valid email address.');
       if (phone.replace(/\D/g, '').length < 8) errors.push('Please enter a valid phone number (at least 8 digits).');
       if (contactOnly && !details) errors.push('Please enter a message.');
+      if (projectOnly && !service) errors.push('Please select a photography service.');
+      if (projectOnly && !details) errors.push('Please enter your project details.');
       if (!simpleForm) {
         if (!service) errors.push('Please select a photography service.');
         if (!category) errors.push('Please select a product category.');
@@ -207,7 +274,11 @@
       const summaryLines = [
         'Hello ' + site.brandName + ' Team,',
         '',
-        contactOnly
+        callbackOnly
+          ? 'New Free Callback Request:'
+          : projectOnly
+          ? 'New Quick Project Enquiry:'
+          : contactOnly
           ? 'New Website Contact:'
           : bookingOnly ? 'New Studio Booking Request:' : 'New Product Photoshoot Enquiry:',
         '• Full Name: ' + fullName,
@@ -220,6 +291,15 @@
       } else if (bookingOnly) {
         summaryLines.push('• Brand Name: ' + (company || 'N/A'));
         summaryLines.push('• Message / Project Details: ' + (details || 'Not specified'));
+      } else if (callbackOnly) {
+        summaryLines.push('• Request: Please call me back for a free strategy consultation.');
+      } else if (projectOnly) {
+        summaryLines.push(
+          '• Company: ' + (company || 'Not specified'),
+          '• Service: ' + service,
+          '• Budget: ' + (budget || 'Not specified'),
+          '• Project Details: ' + details
+        );
       } else {
         summaryLines.push(
           '• Company: ' + (company || 'N/A'),
@@ -238,30 +318,56 @@
         ? 'Website Contact: ' + fullName
         : bookingOnly
           ? 'Studio Booking Request: ' + fullName
+          : callbackOnly
+            ? 'Free Callback Request: ' + fullName
+          : projectOnly
+            ? 'Quick Project Enquiry: ' + fullName
           : 'Photoshoot Enquiry: ' + service + ' (' + skuCount + ' SKUs) — ' + fullName;
       const mailUrl = 'mailto:' + encodeURIComponent(site.email) + '?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(messageBody);
 
       const submitter = e.submitter || form.querySelector('button[type="submit"]');
       const channel = submitter ? submitter.getAttribute('data-channel') : 'whatsapp';
 
-      if (statusBox) {
-        statusBox.innerHTML =
-          '<div class="alert alert-success">' +
-          '<strong>' + (simpleForm ? (bookingOnly ? 'Booking request ready!' : 'Message ready!') : 'Enquiry validated!') + '</strong> ' +
-          (simpleForm
-            ? 'Your ' + (bookingOnly ? 'booking request' : 'message') + ' is ready to send to our Delhi studio:'
-            : 'Your shoot brief is ready to send directly to our Delhi studio:') + '<br>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.75rem;">' +
-          '<a class="btn btn-primary btn-sm" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Open WhatsApp Chat &rarr;</a>' +
-          '<a class="btn btn-outline btn-sm" href="' + mailUrl + '">Open Email Client &rarr;</a>' +
-          '</div></div>';
-      }
+      const confirmationMarkup =
+        '<div class="alert alert-success">' +
+        '<strong>' + (callbackOnly ? 'Callback request ready!' : projectOnly ? 'Project enquiry ready!' : simpleForm ? (bookingOnly ? 'Booking request ready!' : 'Message ready!') : 'Enquiry validated!') + '</strong> ' +
+        (simpleForm
+          ? 'Your ' + (callbackOnly ? 'callback request' : projectOnly ? 'project enquiry' : bookingOnly ? 'booking request' : 'message') + ' is ready to send to our Delhi studio:'
+          : 'Your shoot brief is ready to send directly to our Delhi studio:') + '<br>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.75rem;">' +
+        '<a class="btn btn-primary btn-sm" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Open WhatsApp Chat &rarr;</a>' +
+        '<a class="btn btn-outline btn-sm" href="' + mailUrl + '">Open Email Client &rarr;</a>' +
+        '</div></div>';
 
-      if (channel === 'email') {
-        window.location.href = mailUrl;
-      } else {
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-      }
+      const payload = {};
+      new FormData(form).forEach(function (value, key) { payload[key] = String(value); });
+      payload.form_type = form.classList.contains('service-hero-short-form') ? 'service-short' : (formType || 'lead');
+      payload.page_url = window.location.pathname;
+      const endpoint = window.location.pathname.indexOf('/product-photography-agency/') === 0
+        ? '/product-photography-agency/api/submit-enquiry.php' : 'api/submit-enquiry.php';
+      const tokenEndpoint = endpoint.replace('submit-enquiry.php', 'csrf-token.php');
+      // Open the chosen action synchronously, before the async save, to satisfy popup blockers.
+      const waWindow = channel === 'email' ? null : window.open('about:blank', '_blank');
+      if (statusBox) statusBox.innerHTML = '<div class="alert alert-success"><strong>Saving your enquiry</strong></div>';
+      fetch(tokenEndpoint, { credentials: 'same-origin', cache: 'no-store' })
+        .then(function (response) { if (!response.ok) throw new Error('CSRF token request failed'); return response.json(); })
+        .then(function (csrf) {
+          return fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf.token },
+            body: JSON.stringify(payload), credentials: 'same-origin'
+          });
+        })
+        .then(function (response) { if (!response.ok) throw new Error('Enquiry could not be saved'); return response.json(); })
+        .then(function () {
+          if (statusBox) statusBox.innerHTML = confirmationMarkup;
+          if (channel === 'email') window.location.href = mailUrl;
+          else if (waWindow) waWindow.location.href = waUrl;
+        })
+        .catch(function () {
+          if (waWindow) waWindow.close();
+          if (statusBox) statusBox.innerHTML = '<div class="alert alert-error">We could not save your enquiry. Please try again in a moment.</div>';
+        });
     });
   });
 })();

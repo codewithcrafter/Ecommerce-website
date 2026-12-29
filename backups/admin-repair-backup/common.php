@@ -1,0 +1,5 @@
+<?php
+require_once __DIR__.'/../includes/db.php'; require_once __DIR__.'/../includes/auth.php';
+function layout_start(string $title): void { $token=csrf_token(); echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.e($title).' · VisualNest Admin</title><link rel="stylesheet" href="'.BASE_PATH.'/admin/admin.css"></head><body><aside class="sidebar"><a class="brand" href="index.php">VisualNest <small>ADMIN</small></a><nav><a href="index.php">Overview</a><a href="blogs.php">Blog posts</a><a href="contacts.php">Contacts</a><a href="leads.php">Leads</a></nav><form method="post" action="logout.php"><input type="hidden" name="csrf" value="'.$token.'"><button class="logout">Log out</button></form></aside><main class="main"><header><div><p class="muted">WORKSPACE / '.strtoupper(e($title)).'</p><h1>'.e($title).'</h1></div><span class="admin-tag">'.e($_SESSION['admin_username']??'Admin').'</span></header>';
+}
+function layout_end(): void { echo '</main></body></html>'; }

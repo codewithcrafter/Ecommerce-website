@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="visualnest-gradient" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#75F0D8"/>
+      <stop offset="1" stop-color="#36AFFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="2.5" width="35" height="35" rx="11" fill="#0C1A2C" stroke="url(#visualnest-gradient)" stroke-width="2"/>
+  <path d="M8.5 12.5 13 27l4.8-14.5M18.5 27V12.5L29 27V12.5" stroke="url(#visualnest-gradient)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"/>
+  <circle cx="31.5" cy="31" r="2" fill="#75F0D8"/>
+</svg>
