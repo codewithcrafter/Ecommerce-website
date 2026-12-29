@@ -10,5 +10,5 @@ RewriteRule ^ - [L]
 # Keep the site's existing clean page URLs working below the XAMPP subfolder.
 RewriteRule ^blog/([^/]+)/?$ blog-details.html?slug=$1 [QSA,L]
 RewriteRule ^services/([^/]+)/?$ $1.html [L]
-RewriteRule ^(about|studio|portfolio|services|contact|booking|blog|blog-details)/?$ $1.html [L]
+RewriteRule ^(about|studio|portfolio|services|contact|blog|blog-details)/?$ $1.html [L]
 RewriteRule ^index/?$ index.html [L]

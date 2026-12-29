@@ -1,2 +1,12 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+
+Disallow: /admin/
+Disallow: /api/
+Disallow: /includes/
+Disallow: /backups/
+Disallow: /install.php
+Disallow: /database.sql
+
+Sitemap: https://demo.ecomshoots.in/sitemap.xml

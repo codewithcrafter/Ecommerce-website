@@ -1,0 +1,36 @@
+# VisualNest Studio (Ecomshoots)
+
+> Commercial product photography studio and agency in New Delhi, India, specializing in e-commerce catalogs, skincare, cosmetics, fine jewellery, fashion lookbooks, food styling, lifestyle sets, 360-degree spins, and post-production retouching.
+
+## Home
+- [Home](https://demo.ecomshoots.in/): Commercial product photography studio in New Delhi offering catalog, creative, and 360-degree photography for D2C and marketplace brands.
+
+## About
+- [About](https://demo.ecomshoots.in/about): Overview of VisualNest Studio's lighting methodology, calibrated color workflows, mission, and production process.
+
+## Our Studio
+- [Our Studio](https://demo.ecomshoots.in/studio): Tour of our New Delhi facility featuring pure white cyclorama bays, macro jewellery optical benches, lifestyle tabletop zones, and motorized 360-degree turntables.
+
+## Services
+- [All Photography Services](https://demo.ecomshoots.in/services): Complete overview of all 9 commercial photography and post-production services in Delhi.
+- [Product Photography](https://demo.ecomshoots.in/services/product-photography): Studio-lit commercial product visuals for D2C launches, packaging, and brand campaigns.
+- [E-Commerce Photography](https://demo.ecomshoots.in/services/ecommerce-photography): Repeatable high-volume catalog photography for Amazon, Flipkart, Nykaa, Myntra, and Shopify.
+- [Fashion Photography](https://demo.ecomshoots.in/services/fashion-photography): On-model lookbooks, ghost mannequin apparel, footwear, and flat-lay photography.
+- [Jewellery Photography](https://demo.ecomshoots.in/services/jewellery-photography): Focus-stacked macro photography for fine gold, diamonds, gemstones, and luxury watches.
+- [Food Photography](https://demo.ecomshoots.in/services/food-photography): Styled culinary and beverage photography for restaurant menus, delivery apps, and FMCG packaging.
+- [Lifestyle Photography](https://demo.ecomshoots.in/services/lifestyle-photography): In-use product scenes and room vignettes tailored for storefronts and digital campaigns.
+- [360-Degree Product Photography](https://demo.ecomshoots.in/services/360-degree-product-photography): Precision 24-frame and 36-frame motorized turntable spin sequences and looping MP4 reels.
+- [Photo Editing & Retouching](https://demo.ecomshoots.in/services/photo-editing-retouching): Hand-drawn clipping paths, dust and reflection cleanup, natural shadows, and batch color matching.
+- [White Background Photography](https://demo.ecomshoots.in/services/white-background-photography): Marketplace-compliant pure white background product photography with crisp edge separation.
+
+## Portfolio
+- [Portfolio & Video Showreels](https://demo.ecomshoots.in/portfolio): Filterable commercial product photography gallery across watches, beauty, jewellery, fashion, food, electronics, packaging, and studio video reels.
+
+## Blog
+- [Blog & Photography Guides](https://demo.ecomshoots.in/blog): Practical guides on marketplace image planning, studio lighting for reflective products, and e-commerce visual standards.
+- [Marketplace Product Image Checklist for Amazon, Flipkart & Shopify Brands](https://demo.ecomshoots.in/blog/marketplace-product-image-checklist-delhi-brands): Guide to building a clear, consistent product gallery from primary thumbnails to close-ups and export checks.
+- [Lighting Glass Skincare & Jewellery Without Harsh Studio Reflections](https://demo.ecomshoots.in/blog/lighting-glass-skincare-jewellery-studio-guide): Practical techniques for shaping reflections on glass and metal using diffusion, negative fill, and macro focus.
+- [How Studio-Grade Product Images Can Help Lower Returns for D2C Brands in Delhi NCR](https://demo.ecomshoots.in/blog/why-studio-grade-visuals-lower-return-rates): Using accurate color, detail close-ups, and consistent galleries to set clear buyer expectations.
+
+## Contact
+- [Contact Studio](https://demo.ecomshoots.in/contact): Direct phone, email, WhatsApp, and project enquiry channels for our New Delhi studio.

@@ -308,7 +308,7 @@
       '<li class="nav-item"><a class="nav-link ' + (activeNav === 'contact' ? 'active' : '') + '" href="' + url('contact') + '">Contact</a></li>' +
       '</ul></nav>' +
       '<div class="nav-actions">' +
-      '<a href="' + url('booking') + '" class="btn btn-primary btn-sm btn-magnetic btn-book-header">Book a Photoshoot</a>' +
+      '<a href="' + url('contact') + '" class="btn btn-primary btn-sm btn-magnetic btn-book-header">Book a Photoshoot</a>' +
       '<button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Open navigation menu" aria-controls="primaryNavMenu" aria-expanded="false">' +
       '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
       '</button></div></div></header>';
@@ -342,7 +342,7 @@
       '<li><a href="' + url('portfolio') + '">Portfolio &amp; Gallery</a></li>' +
       '<li><a href="' + url('services') + '">All Services</a></li>' +
       '<li><a href="' + url('blog') + '">Blog &amp; Guides</a></li>' +
-      '<li><a href="' + url('booking') + '">Book a Photoshoot</a></li>' +
+      '<li><a href="' + url('contact') + '">Book a Photoshoot</a></li>' +
       '<li><a href="' + url('contact') + '">Contact</a></li>' +
       '</ul></div>' +
       '<div><h4 class="footer-title">Photography Services</h4><ul class="footer-links">' + footerServiceLinks + '</ul></div>' +
@@ -351,12 +351,21 @@
       '<li><strong>Email:</strong> <a href="mailto:' + esc(D.site.email) + '">' + esc(D.site.email) + '</a></li>' +
       '<li><strong>Location:</strong> ' + esc(D.site.location) + '</li>' +
       '<li><strong>Hours:</strong> ' + esc(D.site.hours) + '</li>' +
-      '<li style="margin-top:.6rem;"><a href="' + url('booking') + '" class="btn btn-primary btn-sm btn-magnetic">Request Custom Estimate</a></li>' +
+      '<li style="margin-top:.6rem;"><a href="' + url('contact') + '" class="btn btn-primary btn-sm btn-magnetic">Request Custom Estimate</a></li>' +
       '</ul></div></div>' +
       '<div class="footer-bottom"><span>&copy; 2026 ' + esc(D.site.brandName) + ' &mdash; Product Photography Agency in Delhi. All rights reserved.</span>' +
       '<div style="display:flex;gap:1.25rem;"><a href="' + url('sitemap.xml') + '">XML Sitemap</a><a href="' + url('robots.txt') + '">Robots.txt</a></div></div></div></footer>' +
-      '<a class="whatsapp-float" href="https://wa.me/' + esc(D.site.whatsappNumber) + '?text=' + encodeURIComponent('Hello, I would like to enquire about a product photoshoot in Delhi.') + '" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">' +
-      socialSvg('whatsapp') + '<span>WhatsApp Studio</span></a>' +
+      '<div class="floating-actions-stack">' +
+      '<button type="button" class="float-action-btn float-top-btn" id="backToTopBtn" aria-label="Back to top" title="Back to top">' +
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>' +
+      '</button>' +
+      '<a class="float-action-btn float-whatsapp-btn" href="https://wa.me/' + esc(D.site.whatsappNumber) + '?text=' + encodeURIComponent('Hello, I would like to enquire about a product photoshoot in Delhi.') + '" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp Studio">' +
+      socialSvg('whatsapp') +
+      '</a>' +
+      '<a class="float-action-btn float-call-btn" href="tel:' + esc(D.site.phone) + '" aria-label="Call ' + esc(D.site.phone) + '" title="Call ' + esc(D.site.phone) + '">' +
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
+      '</a>' +
+      '</div>' +
       '<div class="modal-backdrop" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview">' +
       '<div class="lightbox-card"><button type="button" class="modal-close" id="lightboxClose" aria-label="Close preview">&times;</button>' +
       '<img id="lightboxImage" src="" alt=""><div class="lightbox-caption"><strong id="lightboxTitle"></strong><span id="lightboxCategory" style="font-size:.85rem;color:var(--accent);font-weight:700;"></span></div></div></div>' +

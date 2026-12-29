@@ -6,7 +6,12 @@
     document.body.classList.add('page-ready');
 
     const revealNodes = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window && revealNodes.length) {
+    function isNearViewport(el) {
+      const rect = el.getBoundingClientRect();
+      return rect.top <= window.innerHeight + 160;
+    }
+
+    if ('IntersectionObserver' in window) {
       const revealObserver = new IntersectionObserver(
         function (entries, obs) {
           entries.forEach(function (entry) {
@@ -16,14 +21,37 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0.01, rootMargin: '0px 0px 120px 0px' }
       );
-      revealNodes.forEach(function (el) {
+
+      function observeRevealNode(el) {
+        if (el.classList.contains('revealed')) return;
         const siblings = el.parentElement ? el.parentElement.querySelectorAll('.reveal') : [];
         const index = Array.prototype.indexOf.call(siblings, el);
-        if (index >= 0) el.style.setProperty('--reveal-delay', Math.min(index * 70, 280) + 'ms');
-        revealObserver.observe(el);
-      });
+        if (index >= 0) el.style.setProperty('--reveal-delay', Math.min(index * 55, 220) + 'ms');
+        if (isNearViewport(el)) {
+          window.requestAnimationFrame(function () {
+            el.classList.add('revealed');
+          });
+        } else {
+          revealObserver.observe(el);
+        }
+      }
+
+      revealNodes.forEach(observeRevealNode);
+
+      if (window.MutationObserver) {
+        const mo = new MutationObserver(function (mutations) {
+          mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+              if (node.nodeType !== 1) return;
+              if (node.classList && node.classList.contains('reveal')) observeRevealNode(node);
+              if (node.querySelectorAll) node.querySelectorAll('.reveal').forEach(observeRevealNode);
+            });
+          });
+        });
+        mo.observe(document.body, { childList: true, subtree: true });
+      }
     } else {
       revealNodes.forEach(function (el) {
         el.classList.add('revealed');

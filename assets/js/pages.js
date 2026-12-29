@@ -166,7 +166,7 @@
           '<p class="card-text portfolio-card-desc">' + esc(item.description) + '</p>' +
           '<div class="portfolio-card-footer">' +
           '<button type="button" class="portfolio-inspect-btn" data-lightbox-src="' + esc(url(item.image)) + '" data-lightbox-title="' + esc(item.title) + '" data-lightbox-cat="' + esc(item.categoryName) + '">Inspect Shot</button>' +
-          '<a href="' + url('booking?category=' + encodeURIComponent(item.categoryName) + '&project=' + encodeURIComponent(item.title)) + '" class="btn btn-soft btn-sm portfolio-book-btn">Book Similar <span aria-hidden="true">&rarr;</span></a>' +
+          '<a href="' + url('contact?category=' + encodeURIComponent(item.categoryName) + '&project=' + encodeURIComponent(item.title)) + '" class="btn btn-soft btn-sm portfolio-book-btn">Book Similar <span aria-hidden="true">&rarr;</span></a>' +
           '</div></div></article>'
         );
       })
@@ -231,6 +231,44 @@
     }
   }
 
+  function mapDbPost(row) {
+    if (!row || row.sections) return row;
+    let faqs = [];
+    try { faqs = JSON.parse(row.faqs_json || '[]') || []; } catch (e) { faqs = []; }
+    const dt = row.published_at || row.created_at || '';
+    const parsedDate = dt ? new Date(dt.replace(' ', 'T')) : new Date();
+    const publishedFormatted = isNaN(parsedDate.getTime())
+      ? ''
+      : parsedDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    return {
+      slug: row.slug,
+      categorySlug: row.category_slug || 'marketplace-guides',
+      categoryName: row.category_name || 'Marketplace Guides',
+      title: row.title,
+      excerpt: row.excerpt || '',
+      content: row.content || '',
+      image: row.image_path || 'assets/images/ecommerce-white.webp',
+      imageAlt: row.image_alt || row.title,
+      imageCaption: row.image_caption || '',
+      author: row.author_name || 'VisualNest Editorial Desk',
+      authorRole: row.author_role || '',
+      authorBio: row.author_bio || '',
+      published: publishedFormatted,
+      publishedISO: dt ? dt.slice(0, 10) : '',
+      readTime: row.read_time || '5 min read',
+      isFeatured: Number(row.is_featured) === 1,
+      metaTitle: row.meta_title || '',
+      metaDescription: row.meta_description || '',
+      canonicalUrl: row.canonical_url || '',
+      schemaJson: row.schema_json || '',
+      consultationEnabled: row.consultation_enabled === undefined ? true : Number(row.consultation_enabled) === 1,
+      consultationHeading: row.consultation_heading || 'Plan your next product shoot',
+      consultationDescription: row.consultation_description || 'Share a few details and our studio team will follow up to discuss the right next step.',
+      consultationButton: row.consultation_button || 'Request Free Callback',
+      faqs: faqs
+    };
+  }
+
   // 5. Blogs Listing & Category Filter (index.html & blog.html)
   const blogFilterMount = document.getElementById('blog-filter-mount');
   const blogMount = document.getElementById('blog-grid-mount');
@@ -247,42 +285,60 @@
           .join('');
     }
 
-    const filteredBlogs = (activeCat
-      ? D.blogs.filter(function (b) { return b.categorySlug === activeCat; })
-      : D.blogs)
-      .slice()
-      .sort(function (a, b) { return Date.parse(b.publishedISO) - Date.parse(a.publishedISO); });
-
     function renderBlogCard(post, index) {
       const prioritize = index === 0 && document.body.getAttribute('data-nav') === 'blog';
-      const url = blogUrl(post);
+      const postHref = blogUrl(post);
       return (
-        '<article class="blog-card card reveal">' +
-        '<a href="' + url + '" class="blog-card-image">' +
-        '<img ' + responsiveImage(post.image, prioritize, 3) + ' alt="' + esc(post.title) + '">' +
+        '<article class="blog-card card reveal revealed">' +
+        '<a href="' + postHref + '" class="blog-card-image">' +
+        '<img ' + responsiveImage(post.image, prioritize, 3) + ' alt="' + esc(post.imageAlt || post.title) + '">' +
         '</a>' +
         '<div class="blog-card-body">' +
         '<div class="blog-card-meta"><span class="blog-category-chip">' + esc(post.categoryName) + '</span>' +
         '<span class="blog-date"><time datetime="' + esc(post.publishedISO) + '">' + esc(post.published) + '</time><span aria-hidden="true">&middot;</span>' + esc(post.readTime) + '</span></div>' +
-        '<h2 class="blog-card-title"><a href="' + url + '">' + esc(post.title) + '</a></h2>' +
+        '<h2 class="blog-card-title"><a href="' + postHref + '">' + esc(post.title) + '</a></h2>' +
         '<p class="blog-card-excerpt">' + esc(post.excerpt) + '</p>' +
         '<div class="blog-card-footer"><span class="blog-author">' + esc(post.author) + '</span>' +
-        '<a class="btn btn-primary btn-sm blog-read-more" href="' + url + '">Read More <span aria-hidden="true">&rarr;</span></a></div>' +
+        '<a class="btn btn-primary btn-sm blog-read-more" href="' + postHref + '">Read More <span aria-hidden="true">&rarr;</span></a></div>' +
         '</div></article>'
       );
     }
 
-    if (featuredMount) {
-      const featuredPost = filteredBlogs[0];
-      featuredMount.innerHTML = featuredPost
-        ? '<div class="blog-featured-label"><span class="eyebrow">Featured Story</span></div>' + renderBlogCard(featuredPost, 0).replace('blog-card card', 'blog-featured-card card')
-        : '<p class="blog-empty-state">No guides match this topic yet.</p>';
-      blogMount.innerHTML = filteredBlogs.slice(1).map(function (post, index) {
-        return renderBlogCard(post, index + 1);
-      }).join('');
-    } else {
-      blogMount.innerHTML = filteredBlogs.map(renderBlogCard).join('');
+    function paintBlogList(sourceBlogs) {
+      const filteredBlogs = (activeCat
+        ? sourceBlogs.filter(function (b) { return b.categorySlug === activeCat; })
+        : sourceBlogs)
+        .slice()
+        .sort(function (a, b) {
+          if ((b.isFeatured ? 1 : 0) !== (a.isFeatured ? 1 : 0)) return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
+          return Date.parse(b.publishedISO || 0) - Date.parse(a.publishedISO || 0);
+        });
+
+      if (featuredMount) {
+        const featuredPost = filteredBlogs.find(function (b) { return b.isFeatured; }) || null;
+        featuredMount.innerHTML = featuredPost
+          ? '<div class="blog-featured-label"><span class="eyebrow">Featured Story</span></div>' + renderBlogCard(featuredPost, 0).replace('blog-card card', 'blog-featured-card card')
+          : '';
+        const gridPosts = featuredPost
+          ? filteredBlogs.filter(function (b) { return b.slug !== featuredPost.slug; })
+          : filteredBlogs;
+        blogMount.innerHTML = gridPosts.length
+          ? gridPosts.map(function (post, index) { return renderBlogCard(post, index + 1); }).join('')
+          : (!featuredPost ? '<p class="blog-empty-state">No guides match this topic yet.</p>' : '');
+      } else {
+        blogMount.innerHTML = filteredBlogs.slice(0, 3).map(renderBlogCard).join('');
+      }
     }
+
+    paintBlogList(D.blogs);
+    fetch(url('api/blogs.php'))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && Array.isArray(data.posts) && data.posts.length) {
+          paintBlogList(data.posts.map(mapDbPost));
+        }
+      })
+      .catch(function () { });
   }
 
   // 6. FAQs Accordion (index.html)
@@ -299,7 +355,8 @@
   // 7. Service Details Page
   const srvDetailMount = document.getElementById('service-detail-mount');
   if (srvDetailMount) {
-    const slug = getParam('slug');
+    const pathMatch = window.location.pathname.match(/\/services\/([^/?#]+)\/?$/i);
+    const slug = document.body.getAttribute('data-service-page') || getParam('slug') || (pathMatch ? decodeURIComponent(pathMatch[1]) : '');
     const requestedService = D.services.find(function (s) { return s.slug === slug; });
     const srv = requestedService || D.services[0];
 
@@ -588,196 +645,247 @@
   // 8b. Blog Details Page
   const blogDetailMount = document.getElementById('blog-detail-mount');
   if (blogDetailMount) {
-    const slug = getParam('slug');
-    const requestedPost = D.blogs.find(function (b) { return b.slug === slug; });
-    const post = requestedPost || D.blogs[0];
+    const pathBlogMatch = window.location.pathname.match(/\/blog\/([^/?#]+)\/?$/i);
+    const slug = getParam('slug') || (pathBlogMatch ? decodeURIComponent(pathBlogMatch[1]) : '') || (D.blogs[0] && D.blogs[0].slug) || '';
+    const isPreview = getParam('preview') === '1';
 
-    document.title = post.title + ' | VisualNest Studio';
-    const descriptionMeta = document.querySelector('meta[name="description"]');
-    const ogTitleMeta = document.querySelector('meta[property="og:title"]');
-    const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
-    const ogImageMeta = document.querySelector('meta[property="og:image"]');
-    const canonicalMeta = document.querySelector('link[rel="canonical"]');
-    if (descriptionMeta) descriptionMeta.setAttribute('content', post.excerpt);
-    if (ogTitleMeta) ogTitleMeta.setAttribute('content', post.title + ' | VisualNest Studio');
-    if (ogDescriptionMeta) ogDescriptionMeta.setAttribute('content', post.excerpt);
-    if (ogImageMeta) ogImageMeta.setAttribute('content', url(post.image));
-    if (canonicalMeta && post.page) canonicalMeta.setAttribute('href', url(post.page));
+    function renderBlogDetail(post, relatedPosts) {
+      if (!post) return;
+      document.title = (post.metaTitle || post.title + ' | VisualNest Studio');
+      const descriptionMeta = document.querySelector('meta[name="description"]');
+      const ogTitleMeta = document.querySelector('meta[property="og:title"]');
+      const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
+      const ogImageMeta = document.querySelector('meta[property="og:image"]');
+      const canonicalMeta = document.querySelector('link[rel="canonical"]');
+      if (descriptionMeta) descriptionMeta.setAttribute('content', post.metaDescription || post.excerpt);
+      if (ogTitleMeta) ogTitleMeta.setAttribute('content', post.metaTitle || post.title + ' | VisualNest Studio');
+      if (ogDescriptionMeta) ogDescriptionMeta.setAttribute('content', post.metaDescription || post.excerpt);
+      if (ogImageMeta) ogImageMeta.setAttribute('content', url(post.image));
+      if (canonicalMeta) canonicalMeta.setAttribute('href', post.canonicalUrl || url('blog/' + encodeURIComponent(post.slug)));
 
-    const bc = document.getElementById('blog-breadcrumb-cat');
-    const catBadge = document.getElementById('blog-hero-cat');
-    const titleEl = document.getElementById('blog-hero-title');
-    const metaEl = document.getElementById('blog-hero-meta');
-    if (bc) bc.textContent = post.categoryName;
-    if (catBadge) catBadge.textContent = post.categoryName;
-    if (titleEl) titleEl.textContent = post.title;
-    if (metaEl) metaEl.innerHTML = 'By <strong>' + esc(post.author) + '</strong> &middot; ' + esc(post.published) + ' &middot; ' + esc(post.readTime);
-
-    const blogHero = document.querySelector('.blog-detail-hero');
-    const blogHeroContainer = blogHero && blogHero.querySelector('.container');
-    const blogHeroCopy = blogHeroContainer && (
-      blogHeroContainer.classList.contains('blog-detail-heading')
-        ? blogHeroContainer
-        : blogHeroContainer.querySelector('.blog-detail-heading')
-    );
-    if (blogHeroContainer && blogHeroCopy) {
-      const heroExcerpt = document.createElement('p');
-      heroExcerpt.className = 'blog-hero-excerpt';
-      heroExcerpt.id = 'blog-hero-excerpt';
-      heroExcerpt.textContent = post.excerpt;
-      if (metaEl && metaEl.parentNode === blogHeroCopy) {
-        metaEl.insertAdjacentElement('afterend', heroExcerpt);
-      } else {
-        blogHeroCopy.appendChild(heroExcerpt);
+      if (post.schemaJson) {
+        let ldEl = document.getElementById('dynamic-blog-schema');
+        if (!ldEl) {
+          ldEl = document.createElement('script');
+          ldEl.type = 'application/ld+json';
+          ldEl.id = 'dynamic-blog-schema';
+          document.head.appendChild(ldEl);
+        }
+        ldEl.textContent = post.schemaJson;
       }
 
-      const heroActions = document.createElement('div');
-      heroActions.className = 'hero-cta-group blog-detail-hero-actions';
-      heroActions.innerHTML =
-        '<a class="btn btn-primary btn-magnetic" href="#blog-reading">Read the Guide &darr;</a>' +
-        '<a class="btn btn-outline" href="#strategy-call">Request a Free Callback</a>';
-      blogHeroCopy.appendChild(heroActions);
-    }
-
-    const blogReadingSection = document.querySelector('.blog-reading-section');
-    if (blogReadingSection) blogReadingSection.id = 'blog-reading';
-
-    const sections = post.sections || [];
-    const tocItems = sections.map(function (section) {
-      return '<li><a href="#' + esc(section.id) + '">' + esc(section.title) + '</a></li>';
-    }).join('');
-    const blogTocMarkup =
-      '<nav class="blog-toc card" aria-label="On this page">' +
-      '<span class="eyebrow">On this page</span><h2>Explore This Guide</h2>' +
-      '<div class="blog-toc-track" aria-hidden="true"><span class="blog-toc-slider"></span></div>' +
-      '<ol>' + tocItems +
-      '<li><a href="#blog-faqs">Frequently asked questions</a></li>' +
-      '<li><a href="#blog-enquiry">Plan a shoot</a></li>' +
-      '<li><a href="#related-articles">Related articles</a></li></ol></nav>';
-    const blogSidebarMarkup =
-      '<aside class="blog-sidebar" aria-label="Article table of contents">' +
-      blogTocMarkup +
-      '</aside>';
-    const sectionMarkup = sections.map(function (section) {
-      const paragraphs = section.paragraphs.map(function (paragraph) {
-        return '<p>' + esc(paragraph) + '</p>';
-      }).join('');
-      const points = section.points
-        ? '<ul class="blog-article-points">' + section.points.map(function (point) {
-          return '<li>' + esc(point) + '</li>';
-        }).join('') + '</ul>'
-        : '';
-      const image = section.image
-        ? '<figure class="blog-inline-image"><img ' + responsiveImage(section.image, false, 3) + ' alt="' + esc(section.imageAlt || '') + '"></figure>'
-        : '';
-      return '<section class="blog-article-section" id="' + esc(section.id) + '"><h2>' + esc(section.title) + '</h2>' + paragraphs + points + image + '</section>';
-    }).join('');
-    const faqMarkup = (post.faqs || []).map(function (faq, index) {
-      const isFirst = index === 0;
-      return (
-        '<div class="faq-item ' + (isFirst ? 'open' : '') + '">' +
-        '<button type="button" class="faq-question" aria-expanded="' + (isFirst ? 'true' : 'false') + '">' +
-        '<span>' + esc(faq.question) + '</span><span class="faq-icon" aria-hidden="true">' + (isFirst ? '−' : '+') + '</span></button>' +
-        '<div class="faq-answer"' + (isFirst ? ' style="max-height:260px;"' : '') + '><div class="faq-answer-inner">' + esc(faq.answer) + '</div></div>' +
-        '</div>'
-      );
-    }).join('');
-
-    blogDetailMount.innerHTML =
-      '<div class="blog-reading-layout">' +
-      '<article class="blog-article">' +
-      '<figure class="blog-lead-image card"><img ' + responsiveImage(post.image, true, 3) + ' alt="' + esc(post.title) + '"></figure>' +
-      sectionMarkup +
-      '<section class="blog-article-section blog-faq-section" id="blog-faqs"><span class="eyebrow">Common questions</span><h2>Frequently asked questions</h2><div class="faq-list">' + faqMarkup + '</div></section>' +
-      '<section class="blog-detail-cta" id="blog-enquiry"><div class="blog-detail-cta-copy"><span class="eyebrow">Make your next shoot count</span>' +
-      '<h2>Planning product photography for your brand?</h2>' +
-      '<p>Tell us what you are creating and our New Delhi studio team will help shape a practical shoot plan.</p>' +
-      '<div class="service-enquiry-actions"><a class="btn btn-primary btn-magnetic" href="#strategy-call">Start an Enquiry &rarr;</a>' +
-      '<a class="btn btn-outline" href="tel:' + esc(D.site.phone) + '">Call ' + esc(D.site.phone) + '</a></div></div></section>' +
-      '</article>' +
-      blogSidebarMarkup +
-      '</div>';
-
-    const toc = document.querySelector('.blog-toc');
-    const tocLinks = toc ? Array.from(toc.querySelectorAll('a[href^="#"]')) : [];
-    const tocSlider = toc && toc.querySelector('.blog-toc-slider');
-    const tocTargets = tocLinks
-      .map(function (link) {
-        const target = document.querySelector(link.getAttribute('href'));
-        return target ? { link: link, target: target } : null;
-      })
-      .filter(Boolean);
-
-    function setActiveTocLink(activeTarget) {
-      if (!toc || !tocSlider) return;
-      const activeItem = tocTargets.find(function (item) {
-        return item.target === activeTarget;
-      });
-      if (!activeItem) return;
-
-      tocLinks.forEach(function (link) {
-        const isActive = link === activeItem.link;
-        link.classList.toggle('active', isActive);
-        if (isActive) {
-          link.setAttribute('aria-current', 'location');
+      if (blogHeroForm) {
+        if (post.consultationEnabled === false) {
+          blogHeroForm.style.display = 'none';
         } else {
-          link.removeAttribute('aria-current');
+          blogHeroForm.style.display = '';
+          const h2 = blogHeroForm.querySelector('h2');
+          const pEl = blogHeroForm.querySelector('p');
+          const submitBtn = blogHeroForm.querySelector('button[type="submit"]');
+          if (h2 && post.consultationHeading) h2.textContent = post.consultationHeading;
+          if (pEl && post.consultationDescription) pEl.textContent = post.consultationDescription;
+          if (submitBtn && post.consultationButton) submitBtn.innerHTML = esc(post.consultationButton) + ' <span aria-hidden="true">&rarr;</span>';
         }
-      });
+      }
 
-      const linkRect = activeItem.link.getBoundingClientRect();
-      const trackRect = tocSlider.parentElement.getBoundingClientRect();
-      const sliderHeight = Math.max(28, linkRect.height - 10);
-      const offset = linkRect.top - trackRect.top + 5;
-      tocSlider.style.height = sliderHeight + 'px';
-      tocSlider.style.transform = 'translateY(' + offset + 'px)';
-    }
+      const bc = document.getElementById('blog-breadcrumb-cat');
+      const catBadge = document.getElementById('blog-hero-cat');
+      const titleEl = document.getElementById('blog-hero-title');
+      const metaEl = document.getElementById('blog-hero-meta');
+      if (bc) bc.textContent = post.categoryName;
+      if (catBadge) catBadge.textContent = post.categoryName;
+      if (titleEl) titleEl.textContent = post.title;
+      if (metaEl) metaEl.innerHTML = 'By <strong>' + esc(post.author) + '</strong>' + (post.authorRole ? ' (' + esc(post.authorRole) + ')' : '') + ' &middot; ' + esc(post.published) + ' &middot; ' + esc(post.readTime);
 
-    if (tocTargets.length) {
-      let scrollFrame = 0;
-      const updateActiveTocLink = function () {
-        window.cancelAnimationFrame(scrollFrame);
-        scrollFrame = window.requestAnimationFrame(function () {
-          const marker = window.innerHeight * 0.28;
-          let activeTarget = tocTargets[0].target;
-          tocTargets.forEach(function (item) {
-            if (item.target.getBoundingClientRect().top <= marker) {
-              activeTarget = item.target;
+      const blogHero = document.querySelector('.blog-detail-hero');
+      const blogHeroContainer = blogHero && blogHero.querySelector('.container');
+      const blogHeroCopy = blogHeroContainer && (
+        blogHeroContainer.classList.contains('blog-detail-heading')
+          ? blogHeroContainer
+          : blogHeroContainer.querySelector('.blog-detail-heading')
+      );
+      if (blogHeroContainer && blogHeroCopy && !document.getElementById('blog-hero-excerpt')) {
+        const heroExcerpt = document.createElement('p');
+        heroExcerpt.className = 'blog-hero-excerpt';
+        heroExcerpt.id = 'blog-hero-excerpt';
+        heroExcerpt.textContent = post.excerpt;
+        if (metaEl && metaEl.parentNode === blogHeroCopy) {
+          metaEl.insertAdjacentElement('afterend', heroExcerpt);
+        } else {
+          blogHeroCopy.appendChild(heroExcerpt);
+        }
+        const heroActions = document.createElement('div');
+        heroActions.className = 'hero-cta-group blog-detail-hero-actions';
+        heroActions.innerHTML =
+          '<a class="btn btn-primary btn-magnetic" href="#blog-reading">Read the Guide &darr;</a>' +
+          '<a class="btn btn-outline" href="#strategy-call">Request a Free Callback</a>';
+        blogHeroCopy.appendChild(heroActions);
+      } else if (document.getElementById('blog-hero-excerpt')) {
+        document.getElementById('blog-hero-excerpt').textContent = post.excerpt;
+      }
+
+      const blogReadingSection = document.querySelector('.blog-reading-section');
+      if (blogReadingSection) blogReadingSection.id = 'blog-reading';
+
+      let bodyMarkup = '';
+      let tocItems = '';
+      if (Array.isArray(post.sections) && post.sections.length) {
+        tocItems = post.sections.map(function (section) {
+          return '<li><a href="#' + esc(section.id) + '">' + esc(section.title) + '</a></li>';
+        }).join('');
+        bodyMarkup = post.sections.map(function (section) {
+          const paragraphs = section.paragraphs.map(function (paragraph) { return '<p>' + esc(paragraph) + '</p>'; }).join('');
+          const points = section.points ? '<ul class="blog-article-points">' + section.points.map(function (point) { return '<li>' + esc(point) + '</li>'; }).join('') + '</ul>' : '';
+          const image = section.image ? '<figure class="blog-inline-image"><img ' + responsiveImage(section.image, false, 3) + ' alt="' + esc(section.imageAlt || '') + '"></figure>' : '';
+          return '<section class="blog-article-section" id="' + esc(section.id) + '"><h2>' + esc(section.title) + '</h2>' + paragraphs + points + image + '</section>';
+        }).join('');
+      } else {
+        const temp = document.createElement('div');
+        temp.innerHTML = post.content || '';
+        Array.from(temp.querySelectorAll('h2')).forEach(function (h2, idx) {
+          if (!h2.id) h2.id = 'sec-' + (idx + 1);
+          tocItems += '<li><a href="#' + esc(h2.id) + '">' + esc(h2.textContent) + '</a></li>';
+        });
+        bodyMarkup = '<section class="blog-article-section">' + temp.innerHTML + '</section>';
+      }
+
+      const faqMarkup = (post.faqs || []).map(function (faq, index) {
+        const isFirst = index === 0;
+        return (
+          '<div class="faq-item ' + (isFirst ? 'open' : '') + '">' +
+          '<button type="button" class="faq-question" aria-expanded="' + (isFirst ? 'true' : 'false') + '">' +
+          '<span>' + esc(faq.question) + '</span><span class="faq-icon" aria-hidden="true">' + (isFirst ? '−' : '+') + '</span></button>' +
+          '<div class="faq-answer"' + (isFirst ? ' style="max-height:260px;"' : '') + '><div class="faq-answer-inner">' + esc(faq.answer) + '</div></div>' +
+          '</div>'
+        );
+      }).join('');
+
+      const blogTocMarkup =
+        '<nav class="blog-toc card" aria-label="On this page">' +
+        '<span class="eyebrow">On this page</span><h2>Explore This Guide</h2>' +
+        '<div class="blog-toc-track" aria-hidden="true"><span class="blog-toc-slider"></span></div>' +
+        '<ol>' + tocItems +
+        (faqMarkup ? '<li><a href="#blog-faqs">Frequently asked questions</a></li>' : '') +
+        '<li><a href="#blog-enquiry">Plan a shoot</a></li>' +
+        '<li><a href="#related-articles">Related articles</a></li></ol></nav>';
+
+      blogDetailMount.innerHTML =
+        '<div class="blog-reading-layout">' +
+        '<article class="blog-article">' +
+        '<figure class="blog-lead-image card"><img ' + responsiveImage(post.image, true, 3) + ' alt="' + esc(post.imageAlt || post.title) + '">' +
+        (post.imageCaption ? '<figcaption style="padding:.65rem 1rem;font-size:.85rem;color:var(--text-muted);">' + esc(post.imageCaption) + '</figcaption>' : '') +
+        '</figure>' +
+        bodyMarkup +
+        (faqMarkup ? '<section class="blog-article-section blog-faq-section" id="blog-faqs"><span class="eyebrow">Common questions</span><h2>Frequently asked questions</h2><div class="faq-list">' + faqMarkup + '</div></section>' : '') +
+        '<section class="blog-detail-cta" id="blog-enquiry"><div class="blog-detail-cta-copy"><span class="eyebrow">Make your next shoot count</span>' +
+        '<h2>Planning product photography for your brand?</h2>' +
+        '<p>Tell us what you are creating and our New Delhi studio team will help shape a practical shoot plan.</p>' +
+        '<div class="service-enquiry-actions"><a class="btn btn-primary btn-magnetic" href="#strategy-call">Start an Enquiry &rarr;</a>' +
+        '<a class="btn btn-outline" href="tel:' + esc(D.site.phone) + '">Call ' + esc(D.site.phone) + '</a></div></div></section>' +
+        '</article>' +
+        '<aside class="blog-sidebar" aria-label="Article table of contents">' + blogTocMarkup + '</aside>' +
+        '</div>';
+
+      const relMount = document.getElementById('related-blogs-mount');
+      if (relMount) {
+        relMount.innerHTML = (relatedPosts || [])
+          .filter(function (b) { return b.slug !== post.slug; })
+          .map(function (r) {
+            const rUrl = blogUrl(r);
+            return (
+              '<article class="blog-card blog-related-card card reveal revealed">' +
+              '<a href="' + rUrl + '" class="blog-card-image">' +
+              '<img ' + responsiveImage(r.image, false, 3) + ' alt="' + esc(r.title) + '"></a>' +
+              '<div class="blog-card-body"><div class="blog-card-meta"><span class="blog-category-chip">' + esc(r.categoryName) + '</span><span class="blog-date">' + esc(r.readTime) + '</span></div>' +
+              '<h3 class="blog-card-title"><a href="' + rUrl + '">' + esc(r.title) + '</a></h3>' +
+              '<p class="blog-card-excerpt">' + esc(r.excerpt) + '</p>' +
+              '<div class="blog-card-footer"><span class="blog-author">' + esc(r.published) + '</span><a class="btn btn-primary btn-sm blog-read-more" href="' + rUrl + '">Read More <span aria-hidden="true">&rarr;</span></a></div></div></article>'
+            );
+          })
+          .join('');
+      }
+
+      const toc = document.querySelector('.blog-toc');
+      const tocLinks = toc ? Array.from(toc.querySelectorAll('a[href^="#"]')) : [];
+      const tocSlider = toc && toc.querySelector('.blog-toc-slider');
+      const tocTargets = tocLinks
+        .map(function (link) {
+          const href = link.getAttribute('href');
+          const target = href ? document.getElementById(href.slice(1)) : null;
+          if (target && !target.style.scrollMarginTop) target.style.scrollMarginTop = '6.5rem';
+          return target ? { link: link, target: target } : null;
+        })
+        .filter(Boolean);
+
+      function setActiveTocLink(activeTarget) {
+        if (!toc || !tocSlider) return;
+        const activeItem = tocTargets.find(function (item) { return item.target === activeTarget; });
+        if (!activeItem) return;
+        tocLinks.forEach(function (link) {
+          const isActive = link === activeItem.link;
+          link.classList.toggle('active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        const linkRect = activeItem.link.getBoundingClientRect();
+        const trackRect = tocSlider.parentElement.getBoundingClientRect();
+        const sliderHeight = Math.max(28, linkRect.height - 10);
+        const offset = linkRect.top - trackRect.top + 5;
+        tocSlider.style.height = sliderHeight + 'px';
+        tocSlider.style.transform = 'translateY(' + offset + 'px)';
+      }
+
+      if (tocTargets.length) {
+        if (window.__blogTocScrollHandler) {
+          window.removeEventListener('scroll', window.__blogTocScrollHandler);
+          window.removeEventListener('resize', window.__blogTocScrollHandler);
+        }
+        let scrollFrame = 0;
+        const updateActiveTocLink = function () {
+          window.cancelAnimationFrame(scrollFrame);
+          scrollFrame = window.requestAnimationFrame(function () {
+            const marker = window.innerHeight * 0.28;
+            let activeTarget = tocTargets[0].target;
+            tocTargets.forEach(function (item) {
+              if (item.target.getBoundingClientRect().top <= marker) {
+                activeTarget = item.target;
+              }
+            });
+            setActiveTocLink(activeTarget);
+          });
+        };
+        window.__blogTocScrollHandler = updateActiveTocLink;
+        window.addEventListener('scroll', updateActiveTocLink, { passive: true });
+        window.addEventListener('resize', updateActiveTocLink);
+        tocLinks.forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            const href = link.getAttribute('href');
+            const target = href ? document.getElementById(href.slice(1)) : null;
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              setActiveTocLink(target);
             }
           });
-          setActiveTocLink(activeTarget);
         });
-      };
+        updateActiveTocLink();
+      }
+    }
 
-      window.addEventListener('scroll', updateActiveTocLink, { passive: true });
-      window.addEventListener('resize', updateActiveTocLink);
-      tocLinks.forEach(function (link) {
-        link.addEventListener('click', function () {
-          const target = document.querySelector(link.getAttribute('href'));
-          if (target) setActiveTocLink(target);
-        });
+    const fallbackPost = D.blogs.find(function (b) { return b.slug === slug; }) || D.blogs[0];
+    fetch(url('api/blogs.php?slug=' + encodeURIComponent(slug) + (isPreview ? '&preview=1' : '')))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && Array.isArray(data.posts) && data.posts.length) {
+          renderBlogDetail(mapDbPost(data.posts[0]), (data.related || []).map(mapDbPost));
+        } else {
+          renderBlogDetail(fallbackPost, D.blogs);
+        }
+      })
+      .catch(function () {
+        renderBlogDetail(fallbackPost, D.blogs);
       });
-      updateActiveTocLink();
-    }
-
-    const relMount = document.getElementById('related-blogs-mount');
-    if (relMount) {
-      relMount.innerHTML = D.blogs
-        .filter(function (b) { return b.slug !== post.slug; })
-        .map(function (r) {
-          const url = blogUrl(r);
-          return (
-            '<article class="blog-card blog-related-card card reveal">' +
-            '<a href="' + url + '" class="blog-card-image">' +
-            '<img ' + responsiveImage(r.image, false, 3) + ' alt="' + esc(r.title) + '"></a>' +
-            '<div class="blog-card-body"><div class="blog-card-meta"><span class="blog-category-chip">' + esc(r.categoryName) + '</span><span class="blog-date">' + esc(r.readTime) + '</span></div>' +
-            '<h3 class="blog-card-title"><a href="' + url + '">' + esc(r.title) + '</a></h3>' +
-            '<p class="blog-card-excerpt">' + esc(r.excerpt) + '</p>' +
-            '<div class="blog-card-footer"><span class="blog-author">' + esc(r.published) + '</span><a class="btn btn-primary btn-sm blog-read-more" href="' + url + '">Read More <span aria-hidden="true">&rarr;</span></a></div></div></article>'
-          );
-        })
-        .join('');
-    }
+    return;
   }
 
   // 9. Contact Page Direct Channels & Socials (contact.html)

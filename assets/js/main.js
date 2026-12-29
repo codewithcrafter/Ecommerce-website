@@ -180,7 +180,7 @@
       popupModal.setAttribute('aria-hidden', 'false');
       try {
         sessionStorage.setItem(POPUP_KEY, '1');
-      } catch (err) {}
+      } catch (err) { }
     }
 
     function closePopup() {
@@ -193,7 +193,7 @@
       let alreadySeen = false;
       try {
         alreadySeen = sessionStorage.getItem(POPUP_KEY) === '1';
-      } catch (err) {}
+      } catch (err) { }
 
       if (!alreadySeen) {
         setTimeout(openPopup, 5000);
@@ -277,10 +277,10 @@
         callbackOnly
           ? 'New Free Callback Request:'
           : projectOnly
-          ? 'New Quick Project Enquiry:'
-          : contactOnly
-          ? 'New Website Contact:'
-          : bookingOnly ? 'New Studio Booking Request:' : 'New Product Photoshoot Enquiry:',
+            ? 'New Quick Project Enquiry:'
+            : contactOnly
+              ? 'New Website Contact:'
+              : bookingOnly ? 'New Studio Booking Request:' : 'New Product Photoshoot Enquiry:',
         '• Full Name: ' + fullName,
         '• Email: ' + email,
         '• Phone: ' + phone
@@ -320,9 +320,9 @@
           ? 'Studio Booking Request: ' + fullName
           : callbackOnly
             ? 'Free Callback Request: ' + fullName
-          : projectOnly
-            ? 'Quick Project Enquiry: ' + fullName
-          : 'Photoshoot Enquiry: ' + service + ' (' + skuCount + ' SKUs) — ' + fullName;
+            : projectOnly
+              ? 'Quick Project Enquiry: ' + fullName
+              : 'Photoshoot Enquiry: ' + service + ' (' + skuCount + ' SKUs) — ' + fullName;
       const mailUrl = 'mailto:' + encodeURIComponent(site.email) + '?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(messageBody);
 
       const submitter = e.submitter || form.querySelector('button[type="submit"]');
