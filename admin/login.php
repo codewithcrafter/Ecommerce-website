@@ -26,17 +26,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Admin Sign In · VisualNest Studio</title>
-  <link rel="icon" type="image/svg+xml" href="<?= BASE_PATH ?>/assets/images/visualnest-mark.svg">
+  <title>Admin Sign In · Ecomshoot</title>
+  <link rel="icon" type="image/svg+xml" href="<?= BASE_PATH ?>/assets/images/ecomshoot-mark.svg">
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
   <main class="login-shell">
     <div class="panel login-card">
       <div class="login-brand">
-        <img src="<?= BASE_PATH ?>/assets/images/visualnest-mark.svg" width="32" height="32" alt="">
+        <img src="<?= BASE_PATH ?>/assets/images/ecomshoot-mark.svg" width="32" height="32" alt="Ecomshoot">
         <div>
-          <p class="muted" style="margin:0;">VISUALNEST STUDIO</p>
+          <p class="muted" style="margin:0;">ECOMSHOOT</p>
           <strong style="font-size:15px;">Admin Portal</strong>
         </div>
       </div>

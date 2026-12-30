@@ -584,7 +584,7 @@ layout_start($edit ? 'Edit Blog' : 'Create Blog');
     var authorName = (document.querySelector('input[name="author_name"]') && document.querySelector('input[name="author_name"]').value.trim()) || 'VisualNest Editorial Desk';
 
     if (type === 'Organization') {
-      return JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'VisualNest Studio', url: base }, null, 2);
+      return JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Ecomshoot', url: base, logo: base + 'assets/images/ecomshoot-logo.svg' }, null, 2);
     }
     if (type === 'Breadcrumb') {
       return JSON.stringify({

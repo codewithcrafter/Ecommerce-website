@@ -369,7 +369,7 @@
     const requestedService = D.services.find(function (s) { return s.slug === slug; });
     const srv = requestedService || D.services[0];
 
-    document.title = srv.title + ' in Delhi | VisualNest Studio';
+    document.title = srv.title + ' in Delhi | Ecomshoot';
 
     const breadcrumbName = document.getElementById('service-breadcrumb-name');
     const heroBadge = document.getElementById('service-hero-badge');
@@ -660,14 +660,14 @@
 
     function renderBlogDetail(post, relatedPosts) {
       if (!post) return;
-      document.title = (post.metaTitle || post.title + ' | VisualNest Studio');
+      document.title = (post.metaTitle || post.title + ' | Ecomshoot');
       const descriptionMeta = document.querySelector('meta[name="description"]');
       const ogTitleMeta = document.querySelector('meta[property="og:title"]');
       const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
       const ogImageMeta = document.querySelector('meta[property="og:image"]');
       const canonicalMeta = document.querySelector('link[rel="canonical"]');
       if (descriptionMeta) descriptionMeta.setAttribute('content', post.metaDescription || post.excerpt);
-      if (ogTitleMeta) ogTitleMeta.setAttribute('content', post.metaTitle || post.title + ' | VisualNest Studio');
+      if (ogTitleMeta) ogTitleMeta.setAttribute('content', post.metaTitle || post.title + ' | Ecomshoot');
       if (ogDescriptionMeta) ogDescriptionMeta.setAttribute('content', post.metaDescription || post.excerpt);
       if (ogImageMeta) ogImageMeta.setAttribute('content', url(post.image));
       const canonOrigin = 'https://demo.ecomshoots.in';
@@ -680,9 +680,10 @@
           {
             '@type': 'Organization',
             '@id': canonOrigin + '/#organization',
-            name: 'VisualNest Studio',
+            name: 'Ecomshoot',
             url: canonOrigin + '/',
-            logo: { '@type': 'ImageObject', url: canonOrigin + '/assets/images/visualnest-mark.svg' },
+            logo: { '@type': 'ImageObject', url: canonOrigin + '/assets/images/ecomshoot-logo.svg' },
+            image: canonOrigin + '/assets/images/ecomshoot-logo.svg',
             email: D.site.email,
             telephone: '+91' + String(D.site.phone || '').replace(/\D+/g, ''),
             address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressRegion: 'Delhi', addressCountry: 'IN' },

@@ -30,8 +30,8 @@ function layout_start(string $title, string $headerActionHtml = ''): void {
     ],
   ];
   $adminUser = e($_SESSION['admin_username'] ?? 'Admin');
-  echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . e($title) . ' · VisualNest Admin</title><link rel="icon" type="image/svg+xml" href="' . BASE_PATH . '/assets/images/visualnest-mark.svg"><link rel="stylesheet" href="' . BASE_PATH . '/admin/admin.css"></head><body>';
-  echo '<aside class="sidebar"><a class="brand" href="index.php"><img src="' . BASE_PATH . '/assets/images/visualnest-mark.svg" alt=""><span>VisualNest <small>Studio Admin</small></span></a><nav aria-label="Admin Navigation">';
+  echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . e($title) . ' · Ecomshoot Admin</title><link rel="icon" type="image/svg+xml" href="' . BASE_PATH . '/assets/images/ecomshoot-mark.svg"><link rel="stylesheet" href="' . BASE_PATH . '/admin/admin.css"></head><body>';
+  echo '<aside class="sidebar"><a class="brand" href="index.php"><img src="' . BASE_PATH . '/assets/images/ecomshoot-mark.svg" alt="Ecomshoot"><span>Ecomshoot <small>Admin Panel</small></span></a><nav aria-label="Admin Navigation">';
   foreach ($mainNav as $item) {
     $active = ($current === $item['file'] || ($current === 'dashboard.php' && $item['file'] === 'index.php')) ? ' class="active"' : '';
     echo '<a href="' . $item['file'] . '"' . $active . '>' . $item['icon'] . '<span>' . e($item['label']) . '</span></a>';
@@ -42,7 +42,7 @@ function layout_start(string $title, string $headerActionHtml = ''): void {
     echo '<a href="' . $item['file'] . '"' . $active . '>' . $item['icon'] . '<span>' . e($item['label']) . '</span></a>';
   }
   echo '</nav><div class="sidebar-footer"><div class="sidebar-profile"><span class="admin-tag">' . $adminUser . '</span></div><form method="post" action="logout.php"><input type="hidden" name="csrf" value="' . e($token) . '"><button class="logout"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Log out</span></button></form></div></aside>';
-  echo '<main class="main"><header class="topbar"><div><p class="muted">VISUALNEST / ' . strtoupper(e($title)) . '</p><h1>' . e($title) . '</h1></div>' . ($headerActionHtml !== '' ? '<div class="topbar-actions">' . $headerActionHtml . '</div>' : '') . '</header>';
+  echo '<main class="main"><header class="topbar"><div><p class="muted">ECOMSHOOT / ' . strtoupper(e($title)) . '</p><h1>' . e($title) . '</h1></div>' . ($headerActionHtml !== '' ? '<div class="topbar-actions">' . $headerActionHtml . '</div>' : '') . '</header>';
 }
 
 function layout_end(): void {

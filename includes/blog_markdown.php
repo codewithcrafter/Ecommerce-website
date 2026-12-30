@@ -222,12 +222,13 @@ function site_organization_schema(): array {
     return [
         '@type' => 'Organization',
         '@id' => SITE_CANONICAL_ORIGIN . '/#organization',
-        'name' => 'VisualNest Studio',
+        'name' => 'Ecomshoot',
         'url' => SITE_CANONICAL_ORIGIN . '/',
         'logo' => [
             '@type' => 'ImageObject',
-            'url' => SITE_CANONICAL_ORIGIN . '/assets/images/visualnest-mark.svg',
+            'url' => SITE_CANONICAL_ORIGIN . '/assets/images/ecomshoot-logo.svg',
         ],
+        'image' => SITE_CANONICAL_ORIGIN . '/assets/images/ecomshoot-logo.svg',
         'email' => 'lightyagami678@gmail.com',
         'telephone' => '+918767595464',
         'address' => [

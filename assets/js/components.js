@@ -293,7 +293,7 @@
       '<header class="site-header" id="siteHeader">' +
       '<div class="container navbar">' +
       '<a href="' + url('/') + '" class="brand-logo">' +
-      '<span class="brand-mark" aria-hidden="true"><img src="' + url('assets/images/visualnest-mark.svg') + '" width="30" height="30" alt=""></span>' +
+      '<span class="brand-mark"><img src="' + url('assets/images/ecomshoot-mark.svg') + '" width="30" height="30" alt="Ecomshoot"></span>' +
       '<span class="brand-text">' + esc(D.site.brandName) + '<small>Delhi Product Studio</small></span>' +
       '</a>' +
       '<nav aria-label="Primary Navigation"><ul class="nav-menu" id="primaryNavMenu">' +
@@ -331,7 +331,7 @@
     footerHost.innerHTML =
       '<footer class="site-footer"><div class="container"><div class="footer-grid">' +
       '<div><a href="' + url('/') + '" class="brand-logo" style="margin-bottom:1rem;">' +
-      '<span class="brand-mark" aria-hidden="true"><img src="' + url('assets/images/visualnest-mark.svg') + '" width="30" height="30" alt=""></span>' +
+      '<span class="brand-mark"><img src="' + url('assets/images/ecomshoot-mark.svg') + '" width="30" height="30" alt="Ecomshoot"></span>' +
       '<span class="brand-text">' + esc(D.site.brandName) + '<small>Product Photography Agency in Delhi</small></span></a>' +
       '<p style="font-size:.92rem;max-width:34ch;margin:0 0 1.2rem;">Commercial photography, white-background e-commerce catalogs, macro jewellery, fashion lookbooks, and studio product reels produced in New Delhi.</p>' +
       '<div class="top-social-row">' + footerSocials + '</div></div>' +

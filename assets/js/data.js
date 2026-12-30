@@ -4,7 +4,7 @@
  */
 window.STUDIO_DATA = {
   site: {
-    brandName: 'VisualNest Studio',
+    brandName: 'Ecomshoot',
     tagline: 'Product Photography Agency in Delhi',
     phone: '8767595464',
     email: 'lightyagami678@gmail.com',
