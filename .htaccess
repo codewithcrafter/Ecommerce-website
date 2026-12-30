@@ -2,13 +2,44 @@ Options -Indexes
 RewriteEngine On
 RewriteBase /product-photography-agency/
 
+# Serve Markdown files as readable UTF-8 text in the browser.
+AddType "text/markdown; charset=utf-8" .md
+
+# Route homepage through PHP dynamic schema renderer.
+RewriteRule ^$ schema_page.php?page=index [QSA,L]
+RewriteRule ^index/?$ schema_page.php?page=index [QSA,L]
+
 # Leave existing files and directories, including assets, API and admin, untouched.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# Keep the site's existing clean page URLs working below the XAMPP subfolder.
-RewriteRule ^blog/([^/]+)/?$ blog-details.html?slug=$1 [QSA,L]
+# Map clean .md URLs to their corresponding files inside /markdown/
+RewriteRule ^about\.md$ markdown/About.md [NC,L]
+RewriteRule ^(studio|portfolio|services|contact|blog)\.md$ markdown/$1.md [NC,L]
+
+RewriteRule ^services/360-degree-product-photography\.md$ markdown/360degree.md [NC,L]
+RewriteRule ^services/ecommerce-photography\.md$ markdown/ecommerce.md [NC,L]
+RewriteRule ^services/fashion-photography\.md$ markdown/fashion.md [NC,L]
+RewriteRule ^services/food-photography\.md$ markdown/food.md [NC,L]
+RewriteRule ^services/jewellery-photography\.md$ markdown/jewellery.md [NC,L]
+RewriteRule ^services/lifestyle-photography\.md$ markdown/lifestyle.md [NC,L]
+RewriteRule ^services/photo-editing-retouching\.md$ markdown/photo-editing.md [NC,L]
+RewriteRule ^services/product-photography\.md$ markdown/product.md [NC,L]
+RewriteRule ^services/white-background-photography\.md$ markdown/whitebackground.md [NC,L]
+
+# Also allow direct /<filename>.md for existing service markdown filenames
+RewriteRule ^(360degree|ecommerce|fashion|food|jewellery|lifestyle|photo-editing|product|whitebackground)\.md$ markdown/$1.md [NC,L]
+
+# Serve future individual blog Markdown files from markdown/blog/<slug>.md; otherwise return 404.
+RewriteCond "D:/photography/product-photography-agency/markdown/blog/$1.md" -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/markdown/blog/$1.md -f
+RewriteRule ^blog/([^/]+)\.md$ markdown/blog/$1.md [NC,L]
+RewriteRule ^blog/[^/]+\.md$ - [R=404,L,NC]
+
+# Serve clean page URLs dynamically with PHP-generated per-page JSON-LD schema.
+RewriteRule ^blog/([^/]+)/?$ schema_page.php?page=blog-detail&slug=$1 [QSA,L]
+RewriteRule ^services/(product-photography|ecommerce-photography|fashion-photography|jewellery-photography|food-photography|lifestyle-photography|360-degree-product-photography|photo-editing-retouching|white-background-photography)/?$ schema_page.php?page=$1 [QSA,L]
 RewriteRule ^services/([^/]+)/?$ $1.html [L]
-RewriteRule ^(about|studio|portfolio|services|contact|blog|blog-details)/?$ $1.html [L]
-RewriteRule ^index/?$ index.html [L]
+RewriteRule ^(about|studio|portfolio|services|contact|blog)/?$ schema_page.php?page=$1 [QSA,L]
+RewriteRule ^blog-details/?$ schema_page.php?page=blog-detail [QSA,L]

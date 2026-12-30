@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/common.php';
+require_once __DIR__ . '/../includes/blog_markdown.php';
 require_admin();
 
 $categories = [
@@ -50,7 +51,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   csrf_check();
   $title = trim((string) ($_POST['title'] ?? ''));
   $rawSlug = trim((string) ($_POST['slug'] ?? ''));
-  $slug = trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', $rawSlug !== '' ? $rawSlug : $title)), '-');
+  $slugSource = $rawSlug !== '' ? $rawSlug : $title;
+  $slugSource = preg_replace('/\.(html?|php|md)$/i', '', $slugSource);
+  $slug = trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', $slugSource)), '-');
+  $slug = preg_replace('/-+/', '-', $slug);
   $excerpt = trim((string) ($_POST['excerpt'] ?? ''));
   $content = trim((string) ($_POST['content'] ?? ''));
   $submitAction = $_POST['submit_action'] ?? 'save';
@@ -89,6 +93,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $metaKeywords = trim((string) ($_POST['meta_keywords'] ?? ''));
   $metaDescription = trim((string) ($_POST['meta_description'] ?? ''));
   $canonicalUrl = trim((string) ($_POST['canonical_url'] ?? ''));
+  if (
+    $slug !== '' &&
+    (
+      $canonicalUrl === '' ||
+      str_starts_with($canonicalUrl, '/product-photography-agency/') ||
+      str_starts_with($canonicalUrl, '/blog/')
+    )
+  ) {
+    $canonicalUrl = SITE_CANONICAL_ORIGIN . '/blog/' . $slug;
+  }
   $faqsJson = trim((string) ($_POST['faqs_json'] ?? '[]'));
   $schemaType = trim((string) ($_POST['schema_type'] ?? 'Recommended'));
   $schemaJson = trim((string) ($_POST['schema_json'] ?? ''));
@@ -100,6 +114,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   if (!$error && (mb_strlen($title) < 3 || mb_strlen($title) > 200 || $slug === '' || mb_strlen($slug) > 220 || $content === '')) {
     $error = 'Article Title, URL Slug, and Body Content are required.';
+  }
+  if (!$error) {
+    $dupStmt = db()->prepare('SELECT id FROM blogs WHERE slug = ? AND id <> ? LIMIT 1');
+    $dupStmt->execute([$slug, $id]);
+    if ($dupStmt->fetch()) {
+      $error = 'That URL Slug ("' . $slug . '") is already in use. Please choose a unique slug.';
+    }
   }
 
   $coverImg = !$error ? upload_blog_image('cover_image', $error) : null;
@@ -126,6 +147,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $id = (int) $pdo->lastInsertId();
       }
       $pdo->commit();
+      $oldSlug = (string) ($edit['slug'] ?? '');
+      if ($oldSlug !== '' && $oldSlug !== $slug) {
+        delete_blog_markdown_file($oldSlug);
+      }
+      $syncStmt = $pdo->prepare('SELECT * FROM blogs WHERE id = ? LIMIT 1');
+      $syncStmt->execute([$id]);
+      if ($savedBlog = $syncStmt->fetch()) {
+        sync_blog_markdown_file($savedBlog);
+      }
+      sync_seo_files();
       if ($submitAction === 'preview') {
         header('Location: ' . BASE_PATH . '/blog/' . rawurlencode($slug) . '?preview=1');
         exit;
@@ -276,7 +307,7 @@ layout_start($edit ? 'Edit Blog' : 'Create Blog');
         <input type="text" name="meta_keywords" value="<?= e($val('meta_keywords')) ?>" placeholder="product photography, studio delhi">
       </label>
       <label>Canonical URL
-        <input type="text" name="canonical_url" id="canonicalUrlInput" value="<?= e($val('canonical_url')) ?>" placeholder="/product-photography-agency/blog/your-slug">
+        <input type="text" name="canonical_url" id="canonicalUrlInput" value="<?= e($val('canonical_url')) ?>" placeholder="https://demo.ecomshoots.in/blog/your-slug">
       </label>
     </div>
     <label>Meta Description
@@ -370,17 +401,48 @@ layout_start($edit ? 'Edit Blog' : 'Create Blog');
   var titleIn = document.getElementById('blogTitleInput');
   var slugIn = document.getElementById('blogSlugInput');
   var canonIn = document.getElementById('canonicalUrlInput');
+  var CANON_ORIGIN = 'https://demo.ecomshoots.in';
   var slugTouched = slugIn && slugIn.value.trim() !== '';
+  var canonTouched = canonIn && canonIn.value.trim() !== '';
 
+  function normalizeSlug(str) {
+    return (str || '')
+      .trim()
+      .replace(/\.(html?|php|md)$/i, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+  }
+
+  function syncCanonicalFromSlug(s) {
+    if (canonIn && !canonTouched) {
+      canonIn.value = s ? (CANON_ORIGIN + '/blog/' + s) : '';
+    }
+  }
+
+  if (canonIn) {
+    canonIn.addEventListener('input', function () {
+      canonTouched = canonIn.value.trim() !== '';
+    });
+  }
   if (slugIn) {
-    slugIn.addEventListener('input', function () { slugTouched = true; });
+    slugIn.addEventListener('input', function () {
+      slugTouched = slugIn.value.trim() !== '';
+      syncCanonicalFromSlug(normalizeSlug(slugIn.value));
+    });
+    slugIn.addEventListener('blur', function () {
+      var clean = normalizeSlug(slugIn.value);
+      if (clean !== slugIn.value) slugIn.value = clean;
+      syncCanonicalFromSlug(clean);
+    });
   }
   if (titleIn && slugIn) {
     titleIn.addEventListener('input', function () {
       if (!slugTouched) {
-        var s = titleIn.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        var s = normalizeSlug(titleIn.value);
         slugIn.value = s;
-        if (canonIn && !canonIn.value) canonIn.value = '/product-photography-agency/blog/' + s;
+        syncCanonicalFromSlug(s);
       }
     });
   }
@@ -516,7 +578,7 @@ layout_start($edit ? 'Edit Blog' : 'Create Blog');
   function buildSchemaForType(type) {
     var t = titleIn ? titleIn.value.trim() : '';
     var s = slugIn ? slugIn.value.trim() : '';
-    var base = window.location.origin + '/product-photography-agency/';
+    var base = CANON_ORIGIN + '/';
     var articleUrl = base + 'blog/' + (s || 'article');
     var desc = (document.getElementById('metaDescInput') && document.getElementById('metaDescInput').value.trim()) || '';
     var authorName = (document.querySelector('input[name="author_name"]') && document.querySelector('input[name="author_name"]').value.trim()) || 'VisualNest Editorial Desk';

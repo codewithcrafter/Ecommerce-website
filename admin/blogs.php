@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/common.php';
+require_once __DIR__ . '/../includes/blog_markdown.php';
 require_admin();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -25,11 +26,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       throw $e;
     }
   } elseif ($id > 0 && $action === 'delete') {
-    $stmt = db()->prepare('SELECT image_path, author_image FROM blogs WHERE id = ?');
+    $stmt = db()->prepare('SELECT slug, image_path, author_image FROM blogs WHERE id = ?');
     $stmt->execute([$id]);
     $row = $stmt->fetch();
     $del = db()->prepare('DELETE FROM blogs WHERE id = ?');
     $del->execute([$id]);
+    if (!empty($row['slug'])) {
+      delete_blog_markdown_file((string) $row['slug']);
+    }
+    sync_seo_files();
     foreach (['image_path', 'author_image'] as $col) {
       $img = $row[$col] ?? '';
       if (is_string($img) && str_starts_with($img, 'uploads/blog/') && is_file(__DIR__ . '/../' . $img)) {

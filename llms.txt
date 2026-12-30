@@ -28,9 +28,9 @@
 
 ## Blog
 - [Blog & Photography Guides](https://demo.ecomshoots.in/blog): Practical guides on marketplace image planning, studio lighting for reflective products, and e-commerce visual standards.
-- [Marketplace Product Image Checklist for Amazon, Flipkart & Shopify Brands](https://demo.ecomshoots.in/blog/marketplace-product-image-checklist-delhi-brands): Guide to building a clear, consistent product gallery from primary thumbnails to close-ups and export checks.
-- [Lighting Glass Skincare & Jewellery Without Harsh Studio Reflections](https://demo.ecomshoots.in/blog/lighting-glass-skincare-jewellery-studio-guide): Practical techniques for shaping reflections on glass and metal using diffusion, negative fill, and macro focus.
-- [How Studio-Grade Product Images Can Help Lower Returns for D2C Brands in Delhi NCR](https://demo.ecomshoots.in/blog/why-studio-grade-visuals-lower-return-rates): Using accurate color, detail close-ups, and consistent galleries to set clear buyer expectations.
+- [How Studio-Grade Product Images Can Help Lower Returns for D2C Brands in Delhi NCR](https://demo.ecomshoots.in/blog/why-studio-grade-visuals-lower-return-rates) ([Markdown](https://demo.ecomshoots.in/blog/why-studio-grade-visuals-lower-return-rates.md)): Use accurate color, useful close-ups and consistent product galleries to set clearer expectations before shoppers place an order.
+- [Lighting Glass Skincare & Jewellery Without Harsh Studio Reflections](https://demo.ecomshoots.in/blog/lighting-glass-skincare-jewellery-studio-guide) ([Markdown](https://demo.ecomshoots.in/blog/lighting-glass-skincare-jewellery-studio-guide.md)): A practical guide to shaping reflections on glass and metal with diffusion, negative fill, careful camera alignment and deliberate macro focus.
+- [Marketplace Product Image Checklist for Amazon, Flipkart & Shopify Brands](https://demo.ecomshoots.in/blog/marketplace-product-image-checklist-delhi-brands) ([Markdown](https://demo.ecomshoots.in/blog/marketplace-product-image-checklist-delhi-brands.md)): Build a clear, consistent product gallery for marketplaces and D2C stores, from the primary image to close-ups, scale cues and final export checks.
 
 ## Contact
 - [Contact Studio](https://demo.ecomshoots.in/contact): Direct phone, email, WhatsApp, and project enquiry channels for our New Delhi studio.

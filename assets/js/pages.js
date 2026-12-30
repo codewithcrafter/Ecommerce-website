@@ -261,6 +261,7 @@
       metaDescription: row.meta_description || '',
       canonicalUrl: row.canonical_url || '',
       schemaJson: row.schema_json || '',
+      schemaJsonLd: row.schema_json_ld || '',
       consultationEnabled: row.consultation_enabled === undefined ? true : Number(row.consultation_enabled) === 1,
       consultationHeading: row.consultation_heading || 'Plan your next product shoot',
       consultationDescription: row.consultation_description || 'Share a few details and our studio team will follow up to discuss the right next step.',
@@ -305,9 +306,17 @@
     }
 
     function paintBlogList(sourceBlogs) {
+      const seenSlugs = Object.create(null);
+      const uniqueBlogs = [];
+      (sourceBlogs || []).forEach(function (b) {
+        if (!b || !b.slug || seenSlugs[b.slug]) return;
+        seenSlugs[b.slug] = true;
+        uniqueBlogs.push(b);
+      });
+
       const filteredBlogs = (activeCat
-        ? sourceBlogs.filter(function (b) { return b.categorySlug === activeCat; })
-        : sourceBlogs)
+        ? uniqueBlogs.filter(function (b) { return b.categorySlug === activeCat; })
+        : uniqueBlogs)
         .slice()
         .sort(function (a, b) {
           if ((b.isFeatured ? 1 : 0) !== (a.isFeatured ? 1 : 0)) return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
@@ -331,7 +340,7 @@
     }
 
     paintBlogList(D.blogs);
-    fetch(url('api/blogs.php'))
+    fetch(url('api/blogs.php'), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (data && Array.isArray(data.posts) && data.posts.length) {
@@ -661,18 +670,59 @@
       if (ogTitleMeta) ogTitleMeta.setAttribute('content', post.metaTitle || post.title + ' | VisualNest Studio');
       if (ogDescriptionMeta) ogDescriptionMeta.setAttribute('content', post.metaDescription || post.excerpt);
       if (ogImageMeta) ogImageMeta.setAttribute('content', url(post.image));
-      if (canonicalMeta) canonicalMeta.setAttribute('href', post.canonicalUrl || url('blog/' + encodeURIComponent(post.slug)));
+      const canonOrigin = 'https://demo.ecomshoots.in';
+      const cleanCanonUrl = canonOrigin + '/blog/' + encodeURIComponent(post.slug);
+      if (canonicalMeta) canonicalMeta.setAttribute('href', (post.canonicalUrl && /^https:\/\/demo\.ecomshoots\.in\/blog\//i.test(post.canonicalUrl)) ? post.canonicalUrl : cleanCanonUrl);
 
-      if (post.schemaJson) {
-        let ldEl = document.getElementById('dynamic-blog-schema');
-        if (!ldEl) {
-          ldEl = document.createElement('script');
-          ldEl.type = 'application/ld+json';
-          ldEl.id = 'dynamic-blog-schema';
-          document.head.appendChild(ldEl);
-        }
-        ldEl.textContent = post.schemaJson;
+      let schemaPayload = post.schemaJsonLd || '';
+      if (!schemaPayload) {
+        const fallbackGraph = [
+          {
+            '@type': 'Organization',
+            '@id': canonOrigin + '/#organization',
+            name: 'VisualNest Studio',
+            url: canonOrigin + '/',
+            logo: { '@type': 'ImageObject', url: canonOrigin + '/assets/images/visualnest-mark.svg' },
+            email: D.site.email,
+            telephone: '+91' + String(D.site.phone || '').replace(/\D+/g, ''),
+            address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressRegion: 'Delhi', addressCountry: 'IN' },
+            areaServed: 'Delhi NCR, India'
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': cleanCanonUrl + '#breadcrumb',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: canonOrigin + '/' },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: canonOrigin + '/blog' },
+              { '@type': 'ListItem', position: 3, name: post.title, item: cleanCanonUrl }
+            ]
+          },
+          {
+            '@type': 'BlogPosting',
+            '@id': cleanCanonUrl + '#article',
+            mainEntityOfPage: { '@type': 'WebPage', '@id': cleanCanonUrl },
+            headline: post.title,
+            description: post.metaDescription || post.excerpt || post.title,
+            url: cleanCanonUrl,
+            image: [canonOrigin + '/' + String(post.image || 'assets/images/hero-studio.webp').replace(/^\/+/, '')],
+            datePublished: post.publishedISO || undefined,
+            author: { '@type': 'Person', name: post.author || 'VisualNest Editorial Desk' },
+            publisher: { '@id': canonOrigin + '/#organization' }
+          }
+        ];
+        schemaPayload = JSON.stringify({ '@context': 'https://schema.org', '@graph': fallbackGraph }, null, 2);
       }
+      document.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
+        if (el.id !== 'dynamic-blog-schema') el.remove();
+      });
+      let ldEl = document.getElementById('dynamic-blog-schema');
+      if (!ldEl) {
+        ldEl = document.createElement('script');
+        ldEl.type = 'application/ld+json';
+        ldEl.id = 'dynamic-blog-schema';
+        document.head.appendChild(ldEl);
+      }
+      ldEl.textContent = schemaPayload;
 
       if (blogHeroForm) {
         if (post.consultationEnabled === false) {
