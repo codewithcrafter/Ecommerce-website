@@ -1,0 +1,6 @@
+# Protect database secrets and backups
+includes/config.production.php
+ecomshoot-db.env.php
+.env
+.env.*
+backups/

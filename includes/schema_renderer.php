@@ -128,19 +128,32 @@ function schema_generate_for_page(string $routeKey, string $html, string $slug =
     }
 
     if ($routeKey === 'index') {
-        $graph = [
+        $orgIndependent = array_merge(
+            ['@context' => 'https://schema.org'],
             $org,
-            schema_local_business(),
             [
-                '@type' => 'WebSite',
-                '@id' => $websiteId,
-                'url' => $origin . '/',
-                'name' => 'Ecomshoot',
-                'description' => $meta['desc'],
-                'publisher' => ['@id' => $orgId],
-                'inLanguage' => 'en-IN',
+                'description' => $meta['desc'] ?: 'Commercial product photography agency in New Delhi offering e-commerce catalog shoots, cosmetics, jewellery, fashion, food, lifestyle, white background, and 360-degree product photography.',
+            ]
+        );
+        $siteGraph = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                schema_local_business(),
+                [
+                    '@type' => 'WebSite',
+                    '@id' => $websiteId,
+                    'url' => $origin . '/',
+                    'name' => 'Ecomshoot',
+                    'description' => $meta['desc'],
+                    'publisher' => ['@id' => $orgId],
+                    'inLanguage' => 'en-IN',
+                ],
             ],
         ];
+        return json_encode([
+            '__multi__' => true,
+            'blocks' => [$orgIndependent, $siteGraph],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?: '{}';
     } elseif ($routeKey === 'about') {
         $url = $origin . '/about';
         $graph = [
@@ -346,8 +359,19 @@ function schema_inject_into_html(string $html, string $jsonLd): string {
     if (!is_string($clean)) {
         $clean = $html;
     }
-    $indented = '  ' . str_replace("\n", "\n  ", trim($jsonLd));
-    $script = "  <script type=\"application/ld+json\" data-schema-source=\"php-dynamic\">\n{$indented}\n  </script>\n";
+    $decoded = json_decode($jsonLd, true);
+    if (is_array($decoded) && !empty($decoded['__multi__']) && is_array($decoded['blocks'] ?? null)) {
+        $script = '';
+        foreach ($decoded['blocks'] as $block) {
+            $blockJson = json_encode($block, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+            if (!is_string($blockJson)) continue;
+            $indented = '  ' . str_replace("\n", "\n  ", trim($blockJson));
+            $script .= "  <script type=\"application/ld+json\" data-schema-source=\"php-dynamic\">\n{$indented}\n  </script>\n";
+        }
+    } else {
+        $indented = '  ' . str_replace("\n", "\n  ", trim($jsonLd));
+        $script = "  <script type=\"application/ld+json\" data-schema-source=\"php-dynamic\">\n{$indented}\n  </script>\n";
+    }
     $out = preg_replace('/(<\/head>)/i', $script . '$1', $clean, 1);
     return is_string($out) ? $out : $clean;
 }

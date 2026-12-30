@@ -2,6 +2,13 @@ Options -Indexes
 RewriteEngine On
 RewriteBase /product-photography-agency/
 
+# Block direct HTTP access to sensitive config, SQL, env, and backup files.
+RewriteRule (^|/)(backups|\.git)/ - [F,L,NC]
+RewriteRule ^includes/ - [F,L,NC]
+<FilesMatch "(\.(env|sql|log|bak|ini)$|config\.production)">
+  Require all denied
+</FilesMatch>
+
 # Serve Markdown files as readable UTF-8 text in the browser.
 AddType "text/markdown; charset=utf-8" .md
 
